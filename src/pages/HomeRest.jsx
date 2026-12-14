@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import HowItWorks from '../components/sections/HowItWorks'
 import DesignTools from '../components/sections/DesignTools'
 import Vision from '../components/sections/Vision'
 import Portfolio from '../components/sections/Portfolio'
@@ -21,6 +22,7 @@ export default function HomeRest() {
 
   return (
     <>
+      <HowItWorks />
       <DesignTools />
       <Vision />
       <Portfolio />

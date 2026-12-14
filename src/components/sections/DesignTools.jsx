@@ -1,205 +1,406 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion'
-import { MoveHorizontal } from 'lucide-react'
-import { toolSteps } from '../../data/experience'
+import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
+import { Link2, MoveHorizontal, Pause, Play } from 'lucide-react'
+import { ffe, moodPalette, toolSteps } from '../../data/experience'
 import SectionHeader from '../ui/SectionHeader'
 import Reveal from '../ui/Reveal'
-import { EASE } from '../../lib/animations'
+import '../../styles/tools.css'
 
 const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty']
-const TOTAL = toolSteps.reduce((n, s) => n + s.tools.length, 0)
+const TOOL_COUNT = toolSteps.filter((s) => s.unit === 'tools').reduce((n, s) => n + s.tools.length, 0)
 
-/** CSS "looks" that turn a render into its own before state. */
+/** CSS treatments that turn one render into another state of it. */
 const LOOKS = {
-  mono: { filter: 'grayscale(1) contrast(1.05) brightness(1.02)' },
-  night: { filter: 'brightness(0.42) saturate(0.6) contrast(1.15)', overlay: 'rgba(12, 26, 66, 0.45)' },
+  mono: { filter: 'grayscale(1) contrast(1.05) brightness(1.04)' },
+  night: { filter: 'brightness(0.42) saturate(0.6) contrast(1.15)', tint: 'rgba(12, 26, 66, 0.45)' },
   dim: { filter: 'brightness(0.3) saturate(0.7) contrast(1.1)' },
-  soft: { filter: 'blur(3px) saturate(0.75) contrast(0.92)', scale: 1.03 },
-  cool: { filter: 'saturate(0.45) brightness(1.04)', overlay: 'rgba(140, 170, 215, 0.35)' },
+  soft: { filter: 'blur(2.5px) saturate(0.8) contrast(0.92)', scale: 1.04 },
 }
 
-function Before({ tool }) {
-  if (tool.before.sketch) return <img loading="lazy" decoding="async" src={tool.before.sketch} alt={`${tool.name}: ${tool.labels[0]}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
-  const look = LOOKS[tool.before.look]
+// Each tool is coloured by its family, shaded by its place in that family's list.
+// Tools borrowed from another step (the mood board) go to the end of their family.
+const families = {}
+for (const borrowed of [false, true]) {
+  for (const s of toolSteps) {
+    for (const t of s.tools) if (Boolean(t.family) === borrowed) (families[t.family ?? s.key] ??= []).push(t.name)
+  }
+}
+function colourOf(tool, stepKey) {
+  const family = tool.family ?? stepKey
+  const list = families[family]
+  const i = list.indexOf(tool.name)
+  return { 'data-family': family, style: { '--t-step': list.length > 1 ? `${Math.round((i / (list.length - 1)) * 100)}%` : '0%' } }
+}
+
+const aed = new Intl.NumberFormat('en-US')
+
+function Board({ kind, split }) {
+  if (kind === 'palette') {
+    return (
+      <div className="tl-board tl-palette">
+        <div>
+          {moodPalette.colors.map((c) => (
+            <span key={c} style={{ background: c }} />
+          ))}
+        </div>
+        <p>{moodPalette.label}</p>
+      </div>
+    )
+  }
+  if (kind === 'materials') {
+    return (
+      <div className={`tl-board tl-materials${split ? ' tl-split' : ''}`}>
+        <p className="tl-board-title">
+          Material board <small>· Living room</small>
+        </p>
+        <ul>
+          {ffe.items.map((it, i) => (
+            <li key={it.code} style={{ animationDelay: `${i * 50}ms` }}>
+              <span className="tl-swatch" style={{ backgroundColor: it.swatch }} />
+              <b>{it.material}</b>
+              <small>
+                {it.code} · {it.category}
+              </small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  const total = ffe.items.reduce((n, it) => n + it.qty * it.price, 0)
+  return (
+    <div className={`tl-board tl-schedule${split ? ' tl-split' : ''}`}>
+      <p className="tl-board-title">
+        FF&amp;E schedule <small>· Living room · Indicative, AED</small>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Item</th>
+            <th className="tl-num-col">Qty</th>
+            <th className="tl-num-col">AED</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ffe.items.map((it, i) => (
+            <tr key={it.code} style={{ animationDelay: `${i * 45}ms` }}>
+              <td className="tl-code">{it.code}</td>
+              <td>
+                <span className="tl-dot" style={{ background: it.swatch }} />
+                {it.name}
+              </td>
+              <td className="tl-num-col">
+                {it.qty} {it.unit}
+              </td>
+              <td className="tl-num-col">{aed.format(it.qty * it.price)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td />
+            <td>{ffe.items.length} items</td>
+            <td />
+            <td className="tl-num-col">{aed.format(total)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  )
+}
+
+/** One image, with its look, zoom or changed area applied. */
+function Shot({ shot, alt = '', style, split }) {
+  if (shot.board) return <Board kind={shot.board} split={split} />
+  const look = shot.look && LOOKS[shot.look]
+  const transform = [look?.scale && `scale(${look.scale})`, shot.zoom && `scale(${shot.zoom.scale})`].filter(Boolean).join(' ')
+  return (
+    <span className="tl-shot" style={style}>
+      <img src={shot.src} alt={alt} loading="lazy" decoding="async" draggable={false} style={{ filter: look?.filter, transform: transform || undefined, transformOrigin: shot.zoom?.origin }} />
+      {look?.tint && <span className="tl-tint" style={{ background: look.tint }} />}
+      {shot.patch && <img src={shot.src} alt="" aria-hidden="true" draggable={false} style={{ clipPath: shot.patch.clip, filter: shot.patch.filter }} />}
+    </span>
+  )
+}
+
+function Compare({ media }) {
+  const [pos, setPos] = useState(50)
+  const ref = useRef(null)
+  const moveTo = (clientX) => {
+    const r = ref.current?.getBoundingClientRect()
+    if (r) setPos(Math.round(Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100))))
+  }
   return (
     <>
-      <img loading="lazy" decoding="async" src={tool.image} alt={`${tool.name}: ${tool.labels[0]}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" style={{ filter: look.filter, transform: look.scale ? `scale(${look.scale})` : undefined }} />
-      {look.overlay && <span className="absolute inset-0 mix-blend-multiply" style={{ background: look.overlay }} />}
+      <div
+        ref={ref}
+        role="img"
+        aria-label={`${media.beforeLabel} and ${media.afterLabel} compared`}
+        className="tl-stage tl-compare"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId)
+          moveTo(e.clientX)
+        }}
+        onPointerMove={(e) => e.buttons && moveTo(e.clientX)}
+      >
+        <Shot shot={media.after} />
+        <Shot shot={media.before} style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+        <span className="tl-compare-line" style={{ left: `${pos}%` }} aria-hidden="true" />
+        <span className="tl-compare-knob" style={{ left: `${pos}%` }} aria-hidden="true">
+          <MoveHorizontal className="h-5 w-5" strokeWidth={1.75} />
+        </span>
+        <span className="tl-tag tl-tag-dark">{media.beforeLabel}</span>
+        <span className="tl-tag tl-tag-light">{media.afterLabel}</span>
+      </div>
+      <label className="tl-foot tl-range">
+        Compare
+        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-label={`Compare ${media.beforeLabel} and ${media.afterLabel}`} />
+      </label>
     </>
   )
 }
 
-/** Every LAAD design tool, grouped by project stage, each with a before / after comparison. */
+const HOLD = 3.6 // seconds each frame leads the film
+const FADE = 1.2
+const TAIL = 2.4 // extra time on the last frame
+const WIPE = 2.4
+const clamp01 = (v) => Math.min(1, Math.max(0, v))
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+function FilmFrame({ shot, i, t, total, media }) {
+  const start = i * HOLD
+  // Everything above the first frame fades out at the end, so the loop is seamless.
+  const opacity = useTransform(t, (v) => {
+    if (i === 0) return 1
+    const out = clamp01((total - v) / FADE)
+    return media.transition === 'wipe' ? out : clamp01((v - start) / FADE) * out
+  })
+  const clipPath = useTransform(t, (v) => (media.transition === 'wipe' && i > 0 ? `inset(${(1 - clamp01((v - start) / WIPE)) * 100}% 0 0 0)` : 'none'))
+  // A slow push-in on each frame of a walk-through (frame 0 restarts as it comes back into view).
+  const scale = useTransform(t, (v) => {
+    if (!media.drift) return 1
+    const local = i === 0 ? (v + FADE) % total : v - start
+    return 1 + 0.07 * clamp01(local / (HOLD + 2 * FADE))
+  })
+  return (
+    <motion.div className="tl-shot" style={{ opacity, clipPath, scale, transformOrigin: i % 2 ? '30% 50%' : '70% 50%' }}>
+      <Shot shot={shot} />
+    </motion.div>
+  )
+}
+
+/** A looping film made from frames, with a player bar. Plays while it is on screen. */
+function Film({ media, name }) {
+  const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const inView = useInView(ref, { amount: 0.4 })
+  const [playing, setPlaying] = useState(!reduce)
+  const [second, setSecond] = useState(0)
+  const t = useMotionValue(0)
+  const total = media.frames.length * HOLD + TAIL
+  const progress = useTransform(t, (v) => v / total)
+  // Frames that line up (sketch and render) share one slow zoom, so they stay aligned.
+  const zoom = useTransform(t, (v) => (media.drift ? 1 : 1 + 0.05 * Math.sin((Math.PI * v) / total)))
+
+  useAnimationFrame((_, delta) => {
+    if (!playing || !inView) return
+    const v = (t.get() + Math.min(delta, 100) / 1000) % total
+    t.set(v)
+    if (Math.floor(v) !== second) setSecond(Math.floor(v))
+  })
+
+  if (media.src) {
+    return (
+      <>
+        <div className="tl-stage">
+          <video src={media.src} poster={media.poster} muted loop playsInline controls preload="none" aria-label={name} />
+        </div>
+        <div className="tl-foot" aria-hidden="true" />
+      </>
+    )
+  }
+
+  return (
+    <>
+      <div ref={ref} className="tl-stage" role="img" aria-label={`${name}: a looping sequence`}>
+        <motion.div className="tl-film-frames" style={{ scale: zoom }}>
+          {media.frames.map((shot, i) => (
+            <FilmFrame key={i} shot={shot} i={i} t={t} total={total} media={media} />
+          ))}
+        </motion.div>
+        <div className="tl-film-bar">
+          <button type="button" className="tl-film-play" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'}>
+            {playing ? <Pause className="h-4 w-4" fill="currentColor" strokeWidth={0} /> : <Play className="h-4 w-4 translate-x-px" fill="currentColor" strokeWidth={0} />}
+          </button>
+          <span>
+            {clock(second)} / {clock(total)}
+          </span>
+          <span className="tl-film-track" aria-hidden="true">
+            <motion.span style={{ scaleX: progress }} />
+          </span>
+        </div>
+      </div>
+      <div className="tl-foot" aria-hidden="true" />
+    </>
+  )
+}
+
+function Media({ tool }) {
+  const { media } = tool
+  if (media.mode === 'compare') return <Compare media={media} />
+  if (media.mode === 'film') return <Film media={media} name={tool.name} />
+  return (
+    <>
+      <div className="tl-stage">
+        <Shot shot={media.main} alt={media.mainLabel ?? tool.name} split={Boolean(media.inset)} />
+        {media.overlay === 'pins' &&
+          ffe.items.map((it, i) => (
+            <span key={it.code} className="tl-pin" style={{ left: `${it.x}%`, top: `${it.y}%`, animationDelay: `${150 + i * 70}ms` }} title={it.name} aria-hidden="true">
+              {i + 1}
+            </span>
+          ))}
+        {media.overlay === 'share' && (
+          <div className="tl-share">
+            <span className="tl-share-icon">
+              <Link2 className="h-4 w-4" />
+            </span>
+            <span className="min-w-0">
+              <b>Your villa, concept review</b>
+              <small>8 stills · 1 film · FF&amp;E schedule</small>
+            </span>
+            <span className="tl-share-state">Shared</span>
+          </div>
+        )}
+        {media.inset && (
+          <figure className={`tl-inset${media.main.board ? ' tl-inset-board' : ''}`}>
+            <div className="tl-inset-media">
+              <Shot shot={media.inset} alt={media.insetLabel} />
+            </div>
+            <figcaption>{media.insetLabel}</figcaption>
+          </figure>
+        )}
+        {media.mainLabel && !media.main.board && <span className="tl-tag tl-tag-light">{media.mainLabel}</span>}
+      </div>
+      <div className="tl-foot" aria-hidden="true" />
+    </>
+  )
+}
+
+/** Image files a step will show, so they can load before they are picked. */
+function sourcesOf(step) {
+  const out = []
+  const add = (shot) => shot?.src && out.push(shot.src)
+  for (const { media: m } of step.tools) [m.main, m.inset, m.before, m.after, ...(m.frames ?? [])].forEach(add)
+  return out
+}
+
+/** Every LAAD design tool, grouped by the six steps of a project. */
 export default function DesignTools() {
   const [stepIndex, setStepIndex] = useState(0)
   const [toolIndex, setToolIndex] = useState(0)
-  const [pos, setPos] = useState(50)
-  const frame = useRef(null)
-  const dragging = useRef(false)
-  const inView = useInView(frame, { once: true, amount: 0.5 })
-  const reduce = useReducedMotion()
+  const tabs = useRef([])
+  const section = useRef(null)
+  const near = useInView(section, { once: true, margin: '300px 0px' })
 
   const step = toolSteps[stepIndex]
-  const tool = step.tools[toolIndex]
+  const tool = step.tools[toolIndex] ?? step.tools[0]
+  const colour = colourOf(tool, step.key)
 
-  // A sweep each time a tool is shown, so the comparison explains itself.
-  const sweep = () => {
-    if (reduce) return setPos(50)
-    const c = animate(88, 50, { duration: 1.4, ease: EASE, onUpdate: setPos })
-    return () => c.stop()
-  }
   useEffect(() => {
-    if (inView) return sweep()
-  }, [inView, stepIndex, toolIndex]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!near) return
+    for (const src of sourcesOf(step)) new Image().src = src
+  }, [near, step])
 
   const pickStep = (i) => {
     setStepIndex(i)
     setToolIndex(0)
   }
 
-  const moveTo = (clientX) => {
-    const r = frame.current.getBoundingClientRect()
-    setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)))
+  const onKeyDown = (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!d) return
+    e.preventDefault()
+    const i = (stepIndex + d + toolSteps.length) % toolSteps.length
+    pickStep(i)
+    tabs.current[i]?.focus()
   }
 
   return (
-    <section id="tools" className="relative bg-paper py-28 sm:py-36 lg:py-44">
+    <section ref={section} id="tools" className="tl relative py-28 sm:py-36 lg:py-44">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeader n="02" label="Design Tools" title="Every idea," accent="step by step." className="lg:col-span-8" />
+          <SectionHeader n="02" label="Design Tools" title="Every tool," accent="step by step." className="lg:col-span-8" />
           <Reveal delay={0.2} className="lg:col-span-4">
-            <p className="text-[16px] leading-relaxed text-mute">
-              {WORDS[TOTAL] ?? TOTAL} tools across the {WORDS[toolSteps.length].toLowerCase()} stages of a LAAD project. Choose a
-              stage, then a tool, and drag to compare.
+            <p className="max-w-[420px] text-[16px] leading-relaxed text-[var(--tl-muted)]">
+              {WORDS[TOOL_COUNT] ?? TOOL_COUNT} tools across the {WORDS[toolSteps.length].toLowerCase()} steps of a LAAD project. Choose a step, then a tool.
             </p>
           </Reveal>
         </div>
 
-        {/* Stages */}
-        <Reveal className="-mx-5 mt-14 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" data-lenis-prevent>
-          <div className="grid min-w-[880px] grid-cols-6 gap-2.5">
-            {toolSteps.map((s, i) => {
-              const on = i === stepIndex
-              return (
-                <button
-                  key={s.key}
-                  type="button"
-                  onClick={() => pickStep(i)}
-
-                  aria-pressed={on}
-                  className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-colors duration-500 ${on ? 'border-accent text-ink' : 'border-ink/10 bg-white/40 hover:border-ink/30'}`}
-                >
-                  <span aria-hidden="true" className={`absolute inset-0 bg-accent transition-[opacity,transform] duration-500 ease-lux ${on ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`} />
-                  <span className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] tabular-nums transition-colors duration-500 ${on ? 'bg-ink text-accent-light' : 'border border-ink/20 text-mute'}`}>{i + 1}</span>
-                  <span className="relative">
-                    <span className="block text-[15px] font-medium leading-tight">{s.title}</span>
-                    <span className={`block text-[12px] ${on ? 'text-ink/70' : 'text-mute'}`}>
-                      {s.tools.length} {s.unit}
-                    </span>
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+        <Reveal className="tl-steps mt-14" role="tablist" aria-label="Project steps">
+          {toolSteps.map((s, i) => (
+            <button
+              key={s.key}
+              ref={(el) => (tabs.current[i] = el)}
+              type="button"
+              role="tab"
+              id={`tl-tab-${i}`}
+              aria-selected={i === stepIndex}
+              aria-controls="tl-panel"
+              tabIndex={i === stepIndex ? 0 : -1}
+              onKeyDown={onKeyDown}
+              onClick={() => pickStep(i)}
+              className="tl-color"
+              data-family={s.key}
+              style={{ '--t-step': '40%' }}
+            >
+              <span className="tl-num">{i + 1}</span>
+              <span className="tl-step-name">
+                <b>{s.name}</b>
+                <small>
+                  {s.tools.length} {s.unit}
+                </small>
+              </span>
+            </button>
+          ))}
         </Reveal>
 
-        {/* Panel */}
-        <Reveal className="mt-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-bone via-[#efe8da] to-paper p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="min-w-0 lg:col-span-7">
-              <div
-                ref={frame}
-                className="relative aspect-[4/3] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-2xl bg-ink sm:aspect-[16/10]"
-                onPointerDown={(e) => {
-                  dragging.current = true
-                  e.currentTarget.setPointerCapture(e.pointerId)
-                  moveTo(e.clientX)
-                }}
-                onPointerMove={(e) => dragging.current && moveTo(e.clientX)}
-                onPointerUp={() => (dragging.current = false)}
-                onPointerCancel={() => (dragging.current = false)}
-              >
-                <AnimatePresence initial={false}>
-                  <motion.div key={`${step.key}-${toolIndex}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0">
-                    <img loading="lazy" decoding="async" src={tool.image} alt={`${tool.name}: ${tool.labels[1]}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
-                    <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-                      <Before tool={tool} />
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-ink/75 px-3 py-1.5 text-[12px] font-medium text-white">{tool.labels[0]}</span>
-                <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-medium text-ink">{tool.labels[1]}</span>
-
-                <div className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-white" style={{ left: `${pos}%` }}>
-                  <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-lg">
-                    <MoveHorizontal className="h-4 w-4" strokeWidth={1.5} />
-                  </span>
-                </div>
+        <Reveal className="mt-8">
+          <div role="tabpanel" id="tl-panel" aria-labelledby={`tl-tab-${stepIndex}`} className="tl-body tl-color" {...colour}>
+            <div className="tl-visual">
+              <div key={`${step.key}-${tool.name}`} className="tl-media">
+                <Media tool={tool} />
               </div>
-
-              <label className="mt-5 flex items-center gap-4">
-                <span className="text-[13px] text-mute">Compare</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={0.5}
-                  value={pos}
-                  onChange={(e) => setPos(Number(e.target.value))}
-                  aria-label={`Compare ${tool.labels[0]} and ${tool.labels[1]}`}
-                  className="range-gold h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
-                  style={{ background: `linear-gradient(to right, #b08d57 ${pos}%, rgba(11,11,11,0.12) ${pos}%)` }}
-                />
-              </label>
             </div>
 
-            <div className="flex min-w-0 flex-col lg:col-span-5">
-              <ul className="space-y-1.5">
-                {step.tools.map((t, i) => {
-                  const on = i === toolIndex
-                  return (
-                    <li key={t.name}>
-                      <button
-                        type="button"
-                        onClick={() => setToolIndex(i)}
-
-                        aria-pressed={on}
-                        className={`relative w-full overflow-hidden rounded-xl px-4 py-3 text-left text-[15px] transition-colors duration-300 ${on ? 'text-white' : 'bg-white/50 text-ink/80 hover:bg-white/80'}`}
-                      >
-                        <span aria-hidden="true" className={`absolute inset-0 bg-ink transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0'}`} />
-                        <span className="relative flex items-center justify-between gap-4">
-                          {t.name}
-                          {on && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
-                        </span>
-                      </button>
-                    </li>
-                  )
-                })}
+            <div className="tl-side">
+              <ul className="tl-list" aria-label={`${step.name} step`}>
+                {step.tools.map((t, i) => (
+                  <li key={t.name}>
+                    <button type="button" aria-pressed={i === toolIndex} onClick={() => setToolIndex(i)} className="tl-color" {...colourOf(t, step.key)}>
+                      {t.name}
+                    </button>
+                  </li>
+                ))}
               </ul>
 
-              <AnimatePresence mode="wait">
-                <motion.div key={tool.name} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.45, ease: EASE }} className="mt-8 flex flex-1 flex-col">
-                  <h3 className="font-serif text-4xl font-light">{tool.name}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{tool.text}</p>
+              <div key={tool.name} className="tl-detail" aria-live="polite">
+                <h3>{tool.name}</h3>
+                <p>{tool.text}</p>
+              </div>
 
-                  <dl className="mt-auto pt-10 text-[14px]">
-                    <div className="grid grid-cols-[150px_1fr] gap-4 border-t border-ink/15 py-3.5">
-                      <dt className="text-accent-deep">
-                        <a href="/studio" className="hover:underline">Online · DIY & AI</a>
-                      </dt>
-                      <dd>{tool.diy}</dd>
-                    </div>
-                    <div className="grid grid-cols-[150px_1fr] gap-4 border-t border-ink/15 py-3.5">
-                      <dt className="text-accent-deep">
-                        <a href="/consult" className="hover:underline">LAAD Designer</a>
-                      </dt>
-                      <dd>{tool.designer}</dd>
-                    </div>
-                  </dl>
-                  <p className="mt-4 text-[12px] text-mute">Concept imagery.</p>
-                </motion.div>
-              </AnimatePresence>
+              <dl className="tl-ways">
+                <dt>
+                  <a href="/studio">Online · DIY &amp; AI</a>
+                </dt>
+                <dd>{step.diy}</dd>
+                <dt>
+                  <a href="/consult">LAAD Designer</a>
+                </dt>
+                <dd>{step.designer}</dd>
+              </dl>
+              <p className="tl-note">Concept imagery.</p>
             </div>
           </div>
         </Reveal>

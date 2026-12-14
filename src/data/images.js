@@ -34,6 +34,8 @@ export const IMG = {
   cinemaSeating: local('concepts/cinema-seating'),
   auditoriumRender: local('concepts/auditorium-render'),
   auditoriumSketch: local('concepts/auditorium-sketch'),
+  // Hand sketch supplied for the site (it also appears on io-spark.ai): confirm the right to use it before launch.
+  handSketch: local('sketch/lounge-hand-sketch'),
 
   // LA Group amenity renders (used for the group-company panels)
   auditorium: local('portfolio/luxury-auditorium'),
