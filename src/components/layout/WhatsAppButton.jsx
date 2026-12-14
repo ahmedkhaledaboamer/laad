@@ -1,0 +1,50 @@
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { useState } from 'react'
+import { waLink } from '../../data/siteConfig'
+import Magnetic from '../ui/Magnetic'
+
+function WhatsAppIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.32 11.32 0 0 0 12.05.63C5.77.63.66 5.73.66 12.01c0 2.01.52 3.97 1.52 5.69L.56 23.6l6.03-1.58a11.36 11.36 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.1 11.39-11.38 0-3.04-1.18-5.9-3.33-8.05z" />
+    </svg>
+  )
+}
+
+/** Floating WhatsApp button that appears once you scroll past the hero. */
+export default function WhatsAppButton() {
+  const { scrollY } = useScroll()
+  const [show, setShow] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (y) => setShow(y > window.innerHeight * 0.6))
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          className="fixed bottom-5 right-5 z-40 sm:bottom-8 sm:right-8"
+        >
+          <Magnetic strength={0.4}>
+            <a
+              href={waLink("Hello LAAD, I'd like to book a free design consultation.")}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with LAAD on WhatsApp"
+              data-cursor="link"
+              className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:bg-white sm:h-16 sm:w-16"
+            >
+              <span className="absolute inset-0 animate-pulse-ring rounded-full border border-gold" />
+              <WhatsAppIcon className="relative h-6 w-6 sm:h-7 sm:w-7" />
+              <span className="label pointer-events-none absolute right-full mr-4 hidden translate-x-2 whitespace-nowrap bg-ink px-4 py-3 text-[10px] text-white opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
+                Chat on WhatsApp
+              </span>
+            </a>
+          </Magnetic>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
