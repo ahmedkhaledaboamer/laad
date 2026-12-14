@@ -3,7 +3,7 @@
  * tone="light" → white logo for dark backgrounds, tone="dark" → black logo.
  */
 export default function Logo({ tone = 'light', className = 'h-12', withTagline = false }) {
-  const src = tone === 'light' ? '/images/logo/laad-logo-white.png' : '/images/logo/laad-logo-black.png'
+  const src = tone === 'light' ? '/images/logo/laad-logo-white.webp' : '/images/logo/laad-logo-black.webp'
   return (
     <span className="inline-flex items-center gap-4">
       <img src={src} alt="LAAD" className={`w-auto select-none ${className}`} draggable="false" />

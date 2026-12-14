@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 
 /** "01 — About LAAD" label in a sketched square, then a split-reveal title. */
 export function SectionLabel({ n, children, tone = 'dark' }) {
-  const color = tone === 'dark' ? 'text-gold-deep' : 'text-gold'
+  const color = tone === 'dark' ? 'text-accent-deep' : 'text-accent'
   return (
     <Reveal className="flex items-center gap-4">
       {n && (
@@ -13,7 +13,7 @@ export function SectionLabel({ n, children, tone = 'dark' }) {
           <span className="font-serif text-base font-medium">{n}</span>
         </span>
       )}
-      <span className={`h-px w-10 ${tone === 'dark' ? 'bg-gold-deep/50' : 'bg-gold/50'}`} />
+      <span className={`h-px w-10 ${tone === 'dark' ? 'bg-accent-deep/50' : 'bg-accent/50'}`} />
       <span className={`label ${color}`}>{children}</span>
     </Reveal>
   )
@@ -30,7 +30,7 @@ export default function SectionHeader({ n, label, title, accent, tone = 'dark', 
         {accent && (
           <>
             {' '}
-            <SplitText text={accent} wordClassName="italic text-gold" delay={title.split(' ').length * 0.06} />
+            <SplitText text={accent} wordClassName={`italic ${tone === 'dark' ? 'text-mute' : 'text-white/55'}`} delay={title.split(' ').length * 0.06} />
           </>
         )}
       </h2>

@@ -9,7 +9,7 @@ function Word({ children, progress, range, accent }) {
   const opacity = useTransform(progress, range, [0.12, 1])
   const y = useTransform(progress, range, [8, 0])
   return (
-    <motion.span style={{ opacity, y }} className={`inline-block ${accent ? 'italic text-gold-light' : ''}`}>
+    <motion.span style={{ opacity, y }} className={`inline-block ${accent ? 'italic text-accent-light' : ''}`}>
       {children}&nbsp;
     </motion.span>
   )
@@ -31,7 +31,7 @@ export default function Philosophy() {
   return (
     <section ref={ref} className="relative h-[260vh] bg-ink text-white" aria-label="Design philosophy">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
-        <motion.img
+        <motion.img loading="lazy" decoding="async"
           src={IMG.philosophy}
           alt=""
           aria-hidden="true"
@@ -43,9 +43,9 @@ export default function Philosophy() {
         </div>
 
         <div className="relative mx-auto max-w-5xl px-6 text-center">
-          <span className="label text-gold">Design Philosophy</span>
+          <span className="label text-accent">Design Philosophy</span>
           <p className="mt-10 font-serif text-[clamp(2.2rem,6vw,5.6rem)] font-light leading-[1.05] tracking-[-0.02em]">
-            <span className="text-gold">“</span>
+            <span className="text-accent">“</span>
             {words.map((w, i) => {
               const start = 0.08 + (i / words.length) * 0.6
               return (
@@ -54,13 +54,13 @@ export default function Philosophy() {
                 </Word>
               )
             })}
-            <span className="text-gold">”</span>
+            <span className="text-accent">”</span>
           </p>
           <motion.div style={{ opacity: bylineOpacity, y: bylineY }}>
             <div className="mt-12 flex items-center justify-center gap-4">
-              <span className="h-px w-10 bg-gold" />
+              <span className="h-px w-10 bg-accent" />
               <cite className="label not-italic text-white/80">Nijas Ebrahim — Design Director</cite>
-              <span className="h-px w-10 bg-gold" />
+              <span className="h-px w-10 bg-accent" />
             </div>
             <p className="mx-auto mt-10 max-w-xl text-[17px] leading-relaxed text-mute-dark">
               The best design is the kind nobody notices — because the space simply works, naturally and comfortably.

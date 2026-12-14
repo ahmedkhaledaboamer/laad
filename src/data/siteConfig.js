@@ -3,9 +3,12 @@ export const siteConfig = {
   fullName: 'LAAD – Live Arc Architecture & Design Consultancy',
   descriptor: 'Architecture | Interior | Consultancy',
   tagline: 'Where Vision Meets Design',
-  heroLines: ['We Design Spaces.', 'You Live Experiences.'],
+  heroLines: ['Imagine it.', "We'll design it."],
+  vision: 'Whatever you imagine, LAAD helps you bring it to life.',
   taglines: [
+    'From Imagination to Reality',
     'Where Vision Meets Design',
+    'We Design Spaces. You Live Experiences.',
     'Designing the Future of Spaces',
     'Intelligent Spaces. Innovative Design.',
     'Beyond the Surface – A New Face of Architecture',
@@ -27,13 +30,14 @@ export const siteConfig = {
   groupSite: 'https://live-arch.com',
 }
 
+/** Hrefs carry the path so they also work from the studio / AI / booking pages. */
 export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Team', href: '#team' },
-  { label: 'Group', href: '#group' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Start', href: '/#start' },
+  { label: 'Tools', href: '/#tools' },
+  { label: 'Concepts', href: '/#portfolio' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 export const waLink = (text = '') =>

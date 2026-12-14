@@ -16,7 +16,7 @@ export default function Counter({ to, suffix = '', duration = 2.2, className = '
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
       {String(n).padStart(String(to).length, '0')}
-      {suffix && <span className="text-gold">{suffix}</span>}
+      {suffix && <span className="text-accent">{suffix}</span>}
     </span>
   )
 }

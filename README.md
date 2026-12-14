@@ -38,3 +38,14 @@ npm run build     # production files in dist/
   scroll-linked quote and the footer curtain reveal are all switched off or simplified
   automatically for touch devices and for visitors with "reduce motion" enabled.
 - The contact form opens WhatsApp with the visitor's details pre-filled (no backend needed).
+
+## Performance & SEO
+
+- Images are WebP in `public/images/` (largest ~190 KB). Add new images as `.webp`.
+- The home page renders the first screen first; everything below loads as a separate chunk (`src/pages/HomeRest.jsx`).
+  The Studio, AI and booking pages are loaded only when opened.
+- `npm run build` also runs `scripts/seo.mjs`, which writes a static HTML file per page with its own title,
+  description, canonical and social tags, plus `sitemap.xml`, `robots.txt` and FAQ structured data.
+- Page titles and descriptions live in `src/data/seo.js`.
+- **Before going live:** set `SITE_URL` in `src/data/seo.js` to the real domain.
+- `public/_redirects` (Netlify) and `vercel.json` (Vercel) are included so every URL works on those hosts.

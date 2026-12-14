@@ -1,10 +1,10 @@
 import Magnetic from './Magnetic'
 
 const VARIANTS = {
-  gold: { base: 'bg-gold text-ink', sweep: 'bg-white', hover: 'hover:text-ink' },
+  light: { base: 'bg-accent text-ink', sweep: 'bg-white', hover: 'hover:text-ink' },
   outline: { base: 'border border-white/35 text-white', sweep: 'bg-white', hover: 'hover:text-ink' },
-  'gold-outline': { base: 'border border-gold text-gold', sweep: 'bg-gold', hover: 'hover:text-ink' },
-  dark: { base: 'bg-ink text-white', sweep: 'bg-gold', hover: 'hover:text-ink' },
+  'light-outline': { base: 'border border-accent text-accent', sweep: 'bg-accent', hover: 'hover:text-ink' },
+  dark: { base: 'bg-ink text-white', sweep: 'bg-accent', hover: 'hover:text-ink' },
   'dark-outline': { base: 'border border-ink/30 text-ink', sweep: 'bg-ink', hover: 'hover:text-white' },
 }
 
@@ -15,7 +15,7 @@ const VARIANTS = {
 export default function Button({
   children,
   href,
-  variant = 'gold',
+  variant = 'light',
   type = 'button',
   className = '',
   onClick,
@@ -51,14 +51,14 @@ export default function Button({
       href={href}
       className={cls}
       onClick={onClick}
-      data-cursor="link"
+
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
       {...rest}
     >
       {inner}
     </a>
   ) : (
-    <button type={type} className={cls} onClick={onClick} data-cursor="link" {...rest}>
+    <button type={type} className={cls} onClick={onClick} {...rest}>
       {inner}
     </button>
   )

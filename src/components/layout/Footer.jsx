@@ -30,15 +30,15 @@ export default function Footer() {
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <p className="max-w-4xl font-serif text-[clamp(2.6rem,6vw,5.5rem)] font-light leading-[0.98] tracking-[-0.02em]">
               <SplitText text="Let's design spaces" />{' '}
-              <SplitText text="you'll live in." wordClassName="italic text-gold-light" delay={0.2} />
+              <SplitText text="you'll live in." wordClassName="italic text-accent-light" delay={0.2} />
             </p>
             <Magnetic strength={0.5}>
               <button
                 type="button"
                 onClick={() => scrollToTarget(lenis, 0, { duration: 2.2 })}
-                data-cursor="link"
+
                 aria-label="Back to top"
-                className="group flex h-28 w-28 flex-col items-center justify-center gap-2 rounded-full border border-white/20 transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-ink"
+                className="group flex h-28 w-28 flex-col items-center justify-center gap-2 rounded-full border border-white/20 transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-ink"
               >
                 <ArrowUp className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={1.25} />
                 <span className="label text-[9px]">Top</span>
@@ -52,11 +52,11 @@ export default function Footer() {
               <p className="label mt-6 text-[10px] text-white/50">{siteConfig.descriptor}</p>
             </div>
             <nav aria-label="Footer" className="lg:col-span-3">
-              <p className="label text-[10px] text-gold">Navigate</p>
+              <p className="label text-[10px] text-accent">Navigate</p>
               <ul className="mt-5 grid grid-cols-2 gap-y-3">
                 {NAV_LINKS.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} data-cursor="link" className="text-[14px] text-white/70 transition-colors hover:text-gold">
+                    <a href={l.href} className="text-[14px] text-white/70 transition-colors hover:text-accent">
                       {l.label}
                     </a>
                   </li>
@@ -64,25 +64,25 @@ export default function Footer() {
               </ul>
             </nav>
             <div className="lg:col-span-3">
-              <p className="label text-[10px] text-gold">Studio</p>
+              <p className="label text-[10px] text-accent">Studio</p>
               <address className="mt-5 text-[14px] not-italic leading-relaxed text-white/70">
                 {siteConfig.address[0]}
                 <br />
                 {siteConfig.address[1]}
                 <br />
-                <a href={`tel:${siteConfig.phone.tel}`} className="mt-3 inline-block hover:text-gold">{siteConfig.phone.display}</a>
+                <a href={`tel:${siteConfig.phone.tel}`} className="mt-3 inline-block hover:text-accent">{siteConfig.phone.display}</a>
                 <br />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-gold">{siteConfig.email}</a>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-accent">{siteConfig.email}</a>
               </address>
             </div>
             <div className="lg:col-span-2">
-              <p className="label text-[10px] text-gold">Follow</p>
+              <p className="label text-[10px] text-accent">Follow</p>
               <a
                 href={siteConfig.social.instagram.url}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="link"
-                className="mt-5 inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-gold"
+
+                className="mt-5 inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-accent"
               >
                 <InstagramIcon className="h-5 w-5" /> {siteConfig.social.instagram.handle}
               </a>

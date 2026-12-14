@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, Mail, MapPin, Phone } from 'lucide-react'
 import { siteConfig, waLink } from '../../data/siteConfig'
@@ -22,13 +22,13 @@ function Field({ label, name, type = 'text', required, autoComplete, textarea })
         autoComplete={autoComplete}
         rows={textarea ? 3 : undefined}
         placeholder=" "
-        className="peer w-full resize-none border-b border-white/20 bg-transparent pb-3 pt-7 text-[17px] text-white outline-none transition-colors duration-300 focus:border-gold"
+        className="peer w-full resize-none border-b border-white/20 bg-transparent pb-3 pt-7 text-[17px] text-white outline-none transition-colors duration-300 focus:border-accent"
       />
-      <span className="pointer-events-none absolute left-0 top-7 origin-left text-[15px] text-white/45 transition-all duration-300 ease-lux peer-focus:top-0 peer-focus:scale-[0.8] peer-focus:text-gold peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-[0.8]">
+      <span className="pointer-events-none absolute left-0 top-7 origin-left text-[15px] text-white/45 transition-all duration-300 ease-lux peer-focus:top-0 peer-focus:scale-[0.8] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-[0.8]">
         {label}
-        {required && <span className="text-gold"> *</span>}
+        {required && <span className="text-accent"> *</span>}
       </span>
-      <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-lux peer-focus:scale-x-100" />
+      <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-lux peer-focus:scale-x-100" />
     </label>
   )
 }
@@ -36,28 +36,22 @@ function Field({ label, name, type = 'text', required, autoComplete, textarea })
 function Detail({ icon: Icon, term, children }) {
   return (
     <div className="group flex gap-5 border-b border-white/10 py-6">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-gold transition-colors duration-300 group-hover:border-gold">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-accent transition-colors duration-300 group-hover:border-accent">
         <Icon className="h-4 w-4" strokeWidth={1.25} />
       </span>
       <div>
         <dt className="label text-[10px] text-mute-dark">{term}</dt>
-        <dd className="mt-2 text-[16px] leading-relaxed text-white [&_a:hover]:text-gold [&_a]:transition-colors">{children}</dd>
+        <dd className="mt-2 text-[16px] leading-relaxed text-white [&_a:hover]:text-accent [&_a]:transition-colors">{children}</dd>
       </div>
     </div>
   )
 }
 
 export default function Contact() {
-  const ref = useRef(null)
   const [type, setType] = useState('Villa')
   const [sent, setSent] = useState(false)
 
   // Gold light follows the pointer across the section.
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect()
-    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
 
   const onSubmit = (e) => {
     e.preventDefault()
@@ -79,22 +73,16 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      ref={ref}
-      onPointerMove={onMove}
-      className="relative overflow-hidden bg-ink py-28 text-white [--mx:50%] [--my:30%] sm:py-36 lg:py-44"
+      className="relative overflow-hidden bg-ink py-28 text-white sm:py-36 lg:py-44"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_var(--mx)_var(--my),rgba(176,141,87,0.14),transparent_60%)]"
-      />
       <div className="container-site relative">
-        <SectionLabel n="07" tone="light">
+        <SectionLabel n="11" tone="light">
           Contact
         </SectionLabel>
         <h2 className="mt-10 max-w-6xl font-serif text-[clamp(2.8rem,7.4vw,7rem)] font-light leading-[0.95] tracking-[-0.025em]">
           <SplitText text="Book a Free Design" />{' '}
           <ScribbleUnderline>
-            <SplitText text="Consultation." wordClassName="italic text-gold-light" delay={0.24} />
+            <SplitText text="Consultation." wordClassName="italic text-accent-light" delay={0.24} />
           </ScribbleUnderline>
         </h2>
         <Reveal delay={0.2}>
@@ -113,18 +101,18 @@ export default function Contact() {
                   transition={{ duration: 0.7, ease: EASE }}
                   className="flex min-h-[460px] flex-col items-start justify-center border border-white/10 p-10"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-ink">
                     <Check className="h-6 w-6" strokeWidth={1.5} />
                   </span>
                   <p className="mt-8 font-serif text-5xl font-light">Thank you.</p>
                   <p className="mt-4 max-w-md text-[16px] leading-relaxed text-mute-dark">
                     WhatsApp opened with your details ready to send. Prefer email? Write to{' '}
-                    <a href={`mailto:${siteConfig.email}`} className="text-gold underline-offset-4 hover:underline">
+                    <a href={`mailto:${siteConfig.email}`} className="text-accent underline-offset-4 hover:underline">
                       {siteConfig.email}
                     </a>
                     .
                   </p>
-                  <button type="button" onClick={() => setSent(false)} data-cursor="link" className="label mt-10 text-[10px] text-white/60 hover:text-gold">
+                  <button type="button" onClick={() => setSent(false)} className="label mt-10 text-[10px] text-white/60 hover:text-accent">
                     ← Send another request
                   </button>
                 </motion.div>
@@ -143,10 +131,10 @@ export default function Contact() {
                           key={t}
                           type="button"
                           onClick={() => setType(t)}
-                          data-cursor="link"
+
                           aria-pressed={type === t}
                           className={`rounded-full border px-4 py-2.5 text-[13px] transition-[background-color,border-color,color] duration-300 ${
-                            type === t ? 'border-gold bg-gold text-ink' : 'border-white/20 text-white/75 hover:border-white/50 hover:text-white'
+                            type === t ? 'border-accent bg-accent text-ink' : 'border-white/20 text-white/75 hover:border-white/50 hover:text-white'
                           }`}
                         >
                           {t}
@@ -159,7 +147,7 @@ export default function Contact() {
                     <Field label="Tell us about your space, size and timeline" name="message" textarea />
                   </div>
                   <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center">
-                    <Button type="submit" variant="gold">
+                    <Button type="submit" variant="light">
                       Request My Consultation <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                     </Button>
                     <span className="text-[13px] text-white/45">Sends instantly via WhatsApp.</span>

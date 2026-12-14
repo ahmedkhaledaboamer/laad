@@ -9,7 +9,7 @@ export default function Team() {
     <section id="team" className="relative bg-paper py-28 sm:py-36 lg:py-44">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeader n="04" label="The Team" title="The people behind" accent="the spaces." className="lg:col-span-8" />
+          <SectionHeader n="07" label="The Team" title="The people behind" accent="the spaces." className="lg:col-span-8" />
           <Reveal delay={0.2} className="lg:col-span-4">
             <p className="text-[16px] leading-relaxed text-mute">
               Architects, designers and project managers in one studio — dressed in black, obsessed with detail.

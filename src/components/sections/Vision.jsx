@@ -30,18 +30,19 @@ export default function Vision() {
   return (
     <section ref={ref} aria-label="From vision to reality" className="relative h-[320vh] bg-paper">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-paper">
-        <motion.span style={{ opacity: labelOpacity }} className="label absolute top-[18%] text-gold-deep">
+        <motion.span style={{ opacity: labelOpacity }} className="label absolute top-[18%] text-accent-deep">
           Concept · Design · Handover
         </motion.span>
 
         <motion.div style={{ clipPath: clip }} className="absolute inset-0 will-change-[clip-path]">
-          <motion.img
-            src={IMG.waterfront}
-            alt="Luxury waterfront villa by night, from concept render to built reality"
+          <motion.img loading="lazy" decoding="async"
+            src={IMG.vision}
+            alt="A modern white villa with a pool and timber soffits, from concept to built reality"
             style={{ scale: imgScale, filter }}
             className="h-full w-full object-cover"
           />
           <motion.div style={{ opacity: shade }} className="absolute inset-0 bg-ink" />
+          <motion.div style={{ opacity: captionOpacity }} className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
         </motion.div>
 
         <motion.h2
@@ -58,7 +59,7 @@ export default function Vision() {
           style={{ y: captionY, opacity: captionOpacity }}
           className="absolute inset-x-0 bottom-[12%] z-10 mx-auto max-w-3xl px-6 text-center text-white"
         >
-          <span className="label text-gold-light">One team · One contract · One project manager</span>
+          <span className="label text-accent-light">One team · One contract · One project manager</span>
           <p className="mt-6 font-serif text-[clamp(1.8rem,3.6vw,3.2rem)] font-light leading-[1.1]">
             Every LAAD project is taken from the first sketch to the final handover by the same people.
           </p>

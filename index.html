@@ -3,51 +3,121 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LAAD — Architecture & Interior Design Consultancy in Dubai</title>
+    <title>LAAD | Architecture & Interior Design Consultancy in Dubai</title>
     <meta
       name="description"
-      content="LAAD – Live Arc Architecture & Design Consultancy. Architects and interior designers in Dubai taking villas, residences and commercial spaces from concept to handover across the UAE and GCC. Book a free design consultation."
+      content="Architects and interior designers in Dubai. Design your space yourself, explore it with AI, or book a free consultation with a LAAD designer. Villas, interiors, home cinemas and auditoriums across the UAE and GCC."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.laad.ae/" />
     <meta name="theme-color" content="#0b0b0b" />
+    <meta name="author" content="LAAD – Live Arc Architecture & Design Consultancy" />
+    <meta name="geo.region" content="AE-DU" />
+    <meta name="geo.placename" content="Dubai" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="LAAD — Where Vision Meets Design" />
+    <meta property="og:site_name" content="LAAD" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:url" content="https://www.laad.ae/" />
+    <meta property="og:title" content="LAAD | Architecture & Interior Design Consultancy in Dubai" />
     <meta
       property="og:description"
-      content="Architecture, interior design and consultancy in Dubai. From first sketch to final handover."
+      content="Architects and interior designers in Dubai. Design your space yourself, explore it with AI, or book a free consultation with a LAAD designer. Villas, interiors, home cinemas and auditoriums across the UAE and GCC."
     />
-    <meta property="og:image" content="/apple-touch-icon.png" />
+    <meta property="og:image" content="https://www.laad.ae/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The LAAD logo over the Dubai skyline" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LAAD | Architecture & Interior Design Consultancy in Dubai" />
+    <meta
+      name="twitter:description"
+      content="Architects and interior designers in Dubai. Design your space yourself, explore it with AI, or book a free consultation with a LAAD designer. Villas, interiors, home cinemas and auditoriums across the UAE and GCC."
+    />
+    <meta name="twitter:image" content="https://www.laad.ae/og-image.jpg" />
 
+    <!-- The first image on screen starts downloading straight away -->
+    <link rel="preload" as="image" href="/images/hero/hero-villa.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/logo/laad-logo-white.webp" type="image/webp" />
+
+    <!-- Fonts load without blocking the first paint; only the weights the site uses -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap"
+      />
+    </noscript>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": ["ProfessionalService", "LocalBusiness"],
+        "@id": "https://www.laad.ae/#business",
         "name": "LAAD – Live Arc Architecture & Design Consultancy",
-        "description": "Architecture, interior design and consultancy studio in Dubai.",
+        "alternateName": "LAAD",
+        "slogan": "Where Vision Meets Design",
+        "description": "Architecture, interior design and design consultancy studio in Dubai, working across the UAE and the GCC from concept to handover.",
+        "url": "https://www.laad.ae/",
+        "logo": "https://www.laad.ae/images/logo/laad-logo-black.webp",
+        "image": "https://www.laad.ae/og-image.jpg",
         "telephone": "+971555685634",
         "email": "nijas@live-arch.com",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Dry Docks Warehouse 139B, Al Jaddaf",
           "addressLocality": "Dubai",
+          "addressRegion": "Dubai",
           "addressCountry": "AE"
         },
-        "areaServed": ["AE", "SA", "QA", "KW", "BH", "OM"],
-        "sameAs": ["https://instagram.com/laad_dubai"]
+        "areaServed": ["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain", "Oman"],
+        "founder": { "@type": "Person", "name": "Nijas Ebrahim", "jobTitle": "Design Director" },
+        "parentOrganization": { "@type": "Organization", "name": "LA Group of Companies" },
+        "knowsAbout": [
+          "Architectural design",
+          "Interior design",
+          "Villa design",
+          "Space planning",
+          "3D visualisation",
+          "Fit-out and renovation",
+          "Authority approvals in Dubai",
+          "Home cinema design",
+          "Auditorium and acoustic design",
+          "Custom furniture"
+        ],
+        "makesOffer": {
+          "@type": "Offer",
+          "name": "Free design consultation",
+          "price": "0",
+          "priceCurrency": "AED"
+        },
+        "sameAs": ["https://www.instagram.com/laad_dubai/"]
       }
     </script>
   </head>
-  <body>
+  <body style="background:#0b0b0b">
     <div id="root"></div>
+    <noscript>
+      <h1>LAAD – Architecture & Interior Design Consultancy in Dubai</h1>
+      <p>
+        Architects and interior designers in Dubai, from concept to handover. Call +971 55 568 5634 or email
+        nijas@live-arch.com. Dry Docks Warehouse 139B, Al Jaddaf, Dubai.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -28,7 +28,7 @@ export default function About() {
 
       <div className="container-site relative grid gap-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <SectionLabel n="01">About LAAD</SectionLabel>
+          <SectionLabel n="05">About LAAD</SectionLabel>
           <h2 className="h-display mt-10 text-ink">
             <SplitText text="Architecture and interior design, under" />{' '}
             <ScribbleUnderline>
@@ -61,9 +61,9 @@ export default function About() {
                 delay={0.08 * i}
                 className={`group relative border-b border-ink/15 py-8 sm:pr-8 ${i % 2 === 1 ? 'sm:border-l sm:pl-8' : ''}`}
               >
-                <span className="absolute bottom-[-1px] left-0 h-px w-full origin-left scale-x-0 bg-gold-deep transition-transform duration-700 ease-lux group-hover:scale-x-100" />
+                <span className="absolute bottom-[-1px] left-0 h-px w-full origin-left scale-x-0 bg-accent-deep transition-transform duration-700 ease-lux group-hover:scale-x-100" />
                 <p className="flex items-baseline gap-3 font-serif text-3xl text-ink">
-                  <span className="font-sans text-[11px] text-gold-deep">0{i + 1}</span>
+                  <span className="font-sans text-[11px] text-accent-deep">0{i + 1}</span>
                   {h.title}
                 </p>
                 <p className="mt-3 text-[15px] leading-relaxed text-mute">{h.text}</p>
@@ -75,7 +75,7 @@ export default function About() {
         {/* Layered editorial images */}
         <div className="relative lg:col-span-5 lg:col-start-8 lg:pt-16">
           <div className="relative">
-            <Reveal className="absolute -bottom-6 -right-6 h-full w-full border border-gold sm:-bottom-8 sm:-right-8" y={0}>
+            <Reveal className="absolute -bottom-6 -right-6 h-full w-full border border-ink/25 sm:-bottom-8 sm:-right-8" y={0}>
               <span />
             </Reveal>
             <ParallaxImage src={IMG.about} alt="Contemporary villa facade designed by LAAD" className="aspect-[4/5] w-full" imgClassName="grayscale" />
@@ -87,7 +87,7 @@ export default function About() {
 
           {/* Rotating seal */}
           <div className="absolute -top-10 right-6 z-10 flex h-32 w-32 items-center justify-center rounded-full bg-ink text-white sm:h-36 sm:w-36 lg:-right-10">
-            <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow text-gold">
+            <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow text-accent">
               <defs>
                 <path id="seal" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
               </defs>

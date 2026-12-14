@@ -43,7 +43,7 @@ export default function MobileMenu({ open, onClose }) {
                   transition={{ duration: 0.9, ease: EASE, delay: 0.3 + i * 0.06 }}
                   className="flex items-baseline gap-5 py-4 font-serif text-[clamp(2.5rem,9vw,4rem)] leading-none"
                 >
-                  <span className="font-sans text-xs text-gold">0{i + 1}</span>
+                  <span className="font-sans text-xs text-accent">0{i + 1}</span>
                   {l.label}
                 </motion.a>
               </li>
@@ -59,8 +59,8 @@ export default function MobileMenu({ open, onClose }) {
               <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             </div>
-            <Button href="#contact" onClick={onClose} className="w-full" magnetic={false}>
-              Book a Free Design Consultation
+            <Button href="/consult" onClick={onClose} className="w-full" magnetic={false}>
+              Book a Designer
             </Button>
           </motion.div>
         </motion.div>

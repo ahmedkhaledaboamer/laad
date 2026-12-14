@@ -9,7 +9,8 @@ export default {
         graphite: '#1d1d1d',
         paper: '#f4f1ea',
         bone: '#e8e2d6',
-        gold: {
+        // Bronze-gold accent: the LAAD signature colour on black and white.
+        accent: {
           DEFAULT: '#b08d57',
           light: '#cfb07c',
           deep: '#7f6133',

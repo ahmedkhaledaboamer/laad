@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { EASE } from '../../lib/animations'
 
-/** A word with a gold hand-drawn underline that draws itself when it scrolls into view. */
-export default function ScribbleUnderline({ children, color = '#b08d57', delay = 0.5 }) {
+/** A word with a hand-drawn underline that draws itself when it scrolls into view. */
+export default function ScribbleUnderline({ children, color = 'currentColor', delay = 0.5 }) {
   const reduce = useReducedMotion()
   return (
     <span className="relative inline-block whitespace-nowrap">

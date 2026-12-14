@@ -33,10 +33,10 @@ export default function WhatsAppButton() {
               target="_blank"
               rel="noreferrer"
               aria-label="Chat with LAAD on WhatsApp"
-              data-cursor="link"
-              className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:bg-white sm:h-16 sm:w-16"
+
+              className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-accent text-ink shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:bg-white sm:h-16 sm:w-16"
             >
-              <span className="absolute inset-0 animate-pulse-ring rounded-full border border-gold" />
+              <span className="absolute inset-0 animate-pulse-ring rounded-full border border-accent" />
               <WhatsAppIcon className="relative h-6 w-6 sm:h-7 sm:w-7" />
               <span className="label pointer-events-none absolute right-full mr-4 hidden translate-x-2 whitespace-nowrap bg-ink px-4 py-3 text-[10px] text-white opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
                 Chat on WhatsApp
