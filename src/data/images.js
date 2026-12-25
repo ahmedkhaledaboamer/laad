@@ -1,7 +1,6 @@
 /**
- * Imagery from live-arch.com (LA Group's site), stored in public/images/. These are visual
- * placeholders for LAAD's design concepts — swap in LAAD's original renders when available.
- * Only the Sustainable City concept is still a placeholder — no image of it exists on the site.
+ * Site imagery, stored in public/images/. Sources are listed in IMAGE-SOURCES.md.
+ * The photos illustrate design directions: swap in Apex Aora's own work when it is available.
  */
 const local = (path) => `/images/${path}.webp`
 
@@ -11,9 +10,8 @@ export const IMG = {
   vision: local('about/vision-villa'),
   aboutDetail: local('about/private-interior'),
   philosophy: local('about/majlis-interior'),
-  spa: local('about/spa-interior'),
 
-  // LAAD architecture & interiors
+  // Apex Aora architecture & interiors
   villa: local('portfolio/contemporary-villa'),
   waterfront: local('portfolio/waterfront-residence'),
   tower: local('portfolio/commercial-tower'),
@@ -21,7 +19,7 @@ export const IMG = {
   interior: local('about/private-interior'),
   majlis: local('about/majlis-interior'),
 
-  // Concept imagery (placeholders until LAAD's own concept renders are ready)
+  // Concept imagery (stock photos until Apex Aora has its own)
   glassVilla: local('concepts/glass-villa'),
   skylinePool: local('concepts/skyline-pool'),
   villaTerrace: local('concepts/villa-majlis-terrace'),
@@ -34,11 +32,12 @@ export const IMG = {
   cinemaSeating: local('concepts/cinema-seating'),
   auditoriumRender: local('concepts/auditorium-render'),
   auditoriumSketch: local('concepts/auditorium-sketch'),
-  // Hand sketch supplied for the site (it also appears on io-spark.ai): confirm the right to use it before launch.
-  handSketch: local('sketch/lounge-hand-sketch'),
+  livingWarm: local('concepts/living-warm'),
+  city: local('concepts/garden-city'),
+  // The drawing of the living room, so it lines up with livingOak.
+  handSketch: local('sketch/living-sketch'),
 
-  // LA Group amenity renders (used for the group-company panels)
+  // Cinema, auditorium and acoustics renders
   auditorium: local('portfolio/luxury-auditorium'),
   homeTheater: local('portfolio/home-theater'),
-  acoustics: local('portfolio/acoustic-install'),
 }

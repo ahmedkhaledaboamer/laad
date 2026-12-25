@@ -1,26 +1,26 @@
-import { IMG } from './images'
+import { IMG } from './images.js'
 
 /**
  * The building blocks shared by the DIY Design Studio, the AI consultation
  * and the Concept Explorer, so a concept can move between them.
  */
 export const SPACES = [
-  { id: 'villa', label: 'Luxury Villa', images: [IMG.waterfront, IMG.glassVilla], noun: ['Residence', 'Villa', 'House'], blurb: 'architecture shaped around light, water and privacy' },
-  { id: 'residence', label: 'Private Residence', images: [IMG.interior, IMG.livingOak], noun: ['Living', 'Apartment', 'Residence'], blurb: 'interiors for everyday living, tailored to how you move through a home' },
-  { id: 'majlis', label: 'Majlis & Lounge', images: [IMG.majlis, IMG.villaTerrace], noun: ['Majlis', 'Lounge', 'Salon'], blurb: 'a place to gather, host and be generous with space' },
-  { id: 'cinema', label: 'Home Cinema', images: [IMG.homeTheater, IMG.acousticCinema], noun: ['Cinema', 'Screening Room', 'Theatre'], blurb: 'a private screening room where acoustics and comfort come first' },
-  { id: 'auditorium', label: 'Auditorium', images: [IMG.auditoriumRender, IMG.auditoriumSketch], noun: ['Auditorium', 'Hall', 'Stage'], blurb: 'a hall that sounds as good as it looks, for every seat' },
-  { id: 'spa', label: 'Spa & Wellness', images: [IMG.homeSpa, IMG.spaLoungers], noun: ['Spa', 'Retreat', 'Sanctuary'], blurb: 'a calm, warm retreat for rest and ritual' },
-  { id: 'office', label: 'Office & Commercial', images: [IMG.tower, IMG.sketch], noun: ['Workplace', 'Tower', 'Studio'], blurb: 'workplaces that give a brand presence and people room to think' },
-  { id: 'furniture', label: 'Custom Furniture', images: [IMG.cinemaSeating, IMG.spaSuite], noun: ['Collection', 'Piece', 'Series'], blurb: 'one-off pieces drawn, detailed and made for one space' },
+  { id: 'villa', label: 'Luxury Villa', ar: 'فيلا فاخرة', images: [IMG.waterfront, IMG.glassVilla], noun: ['Residence', 'Villa', 'House'], blurb: 'architecture shaped around light, water and privacy' },
+  { id: 'residence', label: 'Private Residence', ar: 'سكن خاص', images: [IMG.interior, IMG.livingOak], noun: ['Living', 'Apartment', 'Residence'], blurb: 'interiors for everyday living, tailored to how you move through a home' },
+  { id: 'majlis', label: 'Majlis & Lounge', ar: 'مجلس وصالة', images: [IMG.majlis, IMG.villaTerrace], noun: ['Majlis', 'Lounge', 'Salon'], blurb: 'a place to gather, host and be generous with space' },
+  { id: 'cinema', label: 'Home Cinema', ar: 'سينما منزلية', images: [IMG.homeTheater, IMG.acousticCinema], noun: ['Cinema', 'Screening Room', 'Theatre'], blurb: 'a private screening room where acoustics and comfort come first' },
+  { id: 'auditorium', label: 'Auditorium', ar: 'قاعة عروض', images: [IMG.auditoriumRender, IMG.auditoriumSketch], noun: ['Auditorium', 'Hall', 'Stage'], blurb: 'a hall that sounds as good as it looks, for every seat' },
+  { id: 'spa', label: 'Spa & Wellness', ar: 'سبا واسترخاء', images: [IMG.homeSpa, IMG.spaLoungers], noun: ['Spa', 'Retreat', 'Sanctuary'], blurb: 'a calm, warm retreat for rest and ritual' },
+  { id: 'office', label: 'Office & Commercial', ar: 'مكاتب وتجاري', images: [IMG.tower, IMG.sketch], noun: ['Workplace', 'Tower', 'Studio'], blurb: 'workplaces that give a brand presence and people room to think' },
+  { id: 'furniture', label: 'Custom Furniture', ar: 'أثاث مخصص', images: [IMG.cinemaSeating, IMG.spaSuite], noun: ['Collection', 'Piece', 'Series'], blurb: 'one-off pieces drawn, detailed and made for one space' },
 ]
 
 export const STYLES = [
-  { id: 'minimal', label: 'Monochrome Minimal', adjective: ['Quiet', 'Pure', 'Still'], filter: 'grayscale(1) contrast(1.05)', idea: 'pared-back volumes, hidden storage and a strict black-and-white material palette' },
-  { id: 'arabic', label: 'Contemporary Arabic', adjective: ['Mashrabiya', 'Desert', 'Courtyard'], filter: 'sepia(0.25) saturate(0.95)', idea: 'filtered light through patterned screens, courtyards and generous hosting spaces' },
-  { id: 'italian', label: 'Italian Luxe', adjective: ['Marble', 'Milano', 'Velvet'], filter: 'saturate(1.05) contrast(1.05)', idea: 'book-matched marble, fine metal detailing and tailored, upholstered furniture' },
-  { id: 'futurist', label: 'Futurist', adjective: ['Floating', 'Lumen', 'Orbit'], filter: 'grayscale(0.55) contrast(1.2) brightness(0.92)', idea: 'sculpted curves, integrated light lines and seamless, technology-led surfaces' },
-  { id: 'organic', label: 'Warm Organic', adjective: ['Oak', 'Dune', 'Linen'], filter: 'sepia(0.3) saturate(0.85)', idea: 'natural timber, textured plaster and soft, tactile fabrics' },
+  { id: 'minimal', label: 'Monochrome Minimal', ar: 'بسيط أحادي اللون', adjective: ['Quiet', 'Pure', 'Still'], filter: 'grayscale(1) contrast(1.05)', idea: 'pared-back volumes, hidden storage and a strict black-and-white material palette' },
+  { id: 'arabic', label: 'Contemporary Arabic', ar: 'عربي معاصر', adjective: ['Mashrabiya', 'Desert', 'Courtyard'], filter: 'sepia(0.25) saturate(0.95)', idea: 'filtered light through patterned screens, courtyards and generous hosting spaces' },
+  { id: 'italian', label: 'Italian Luxe', ar: 'إيطالي فاخر', adjective: ['Marble', 'Milano', 'Velvet'], filter: 'saturate(1.05) contrast(1.05)', idea: 'book-matched marble, fine metal detailing and tailored, upholstered furniture' },
+  { id: 'futurist', label: 'Futurist', ar: 'مستقبلي', adjective: ['Floating', 'Lumen', 'Orbit'], filter: 'grayscale(0.55) contrast(1.2) brightness(0.92)', idea: 'sculpted curves, integrated light lines and seamless, technology-led surfaces' },
+  { id: 'organic', label: 'Warm Organic', ar: 'طبيعي دافئ', adjective: ['Oak', 'Dune', 'Linen'], filter: 'sepia(0.3) saturate(0.85)', idea: 'natural timber, textured plaster and soft, tactile fabrics' },
 ]
 
 export const PALETTES = [
@@ -49,5 +49,5 @@ export function conceptName(spaceId, styleId) {
   const s = byId(SPACES, spaceId)
   const st = byId(STYLES, styleId)
   const h = seedOf(spaceId, styleId)
-  return `The ${st.adjective[h % st.adjective.length]} ${s.noun[(h >> 3) % s.noun.length]}`
+  return `The ${st.adjective[h % st.adjective.length]} ${s.noun[(h >>> 3) % s.noun.length]}`
 }

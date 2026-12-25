@@ -1,6 +1,6 @@
 import { IMG } from './images'
 
-/** The three ways to work with LAAD (client brief, section 2). */
+/** The three ways to work with Apex Aora (client brief, section 2). */
 export const ways = [
   {
     n: '01',
@@ -22,7 +22,7 @@ export const ways = [
     description:
       'Tell our AI about your dream in your own words. It reads your brief, proposes a design concept, creative directions and a visual pitch you can refine.',
     points: ['Understands your brief', 'Generates design concepts', 'Visual proposals in seconds'],
-    cta: 'Talk to LAAD AI',
+    cta: 'Talk to Apex Aora AI',
     href: '/ai',
     image: IMG.waterfront,
     badge: 'Beta',
@@ -33,7 +33,7 @@ export const ways = [
     title: 'Premium Human Consultation',
     kicker: 'Work with a designer',
     description:
-      'Sit down with a LAAD architect or interior designer — at the studio, on a video call or on site — for a personal, professional design service.',
+      'Sit down with an Apex Aora architect or interior designer — at the studio, on a video call or on site — for a personal, professional design service.',
     points: ['One-to-one with a designer', 'Studio, video or site visit', 'First consultation free'],
     cta: 'Book a Designer',
     href: '/consult',

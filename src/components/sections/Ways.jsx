@@ -5,7 +5,7 @@ import SectionHeader from '../ui/SectionHeader'
 import Reveal from '../ui/Reveal'
 import { EASE } from '../../lib/animations'
 
-/** The three ways to work with LAAD: DIY studio, AI consultation, human designer. */
+/** The three ways to work with Apex Aora: DIY studio, AI consultation, human designer. */
 export default function Ways() {
   return (
     <section id="start" className="relative bg-ink py-28 text-white sm:py-36 lg:py-44">
@@ -14,8 +14,8 @@ export default function Ways() {
           <SectionHeader n="01" label="Start Your Design" title="Three ways to bring" accent="your idea to life." tone="light" className="lg:col-span-8" />
           <Reveal delay={0.2} className="lg:col-span-4">
             <p className="text-[16px] leading-relaxed text-mute-dark">
-              Whatever you imagine, there is a way to start today — on your own, with our AI, or side by side with a
-              LAAD designer.
+              Whatever you imagine, there is a way to start today — on your own, with our AI, or side by side with an
+              Apex Aora designer.
             </p>
           </Reveal>
         </div>

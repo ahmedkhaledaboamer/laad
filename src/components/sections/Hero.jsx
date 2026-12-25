@@ -6,7 +6,6 @@ import { siteConfig } from '../../data/siteConfig'
 import { useSite, scrollToTarget } from '../../lib/SiteContext'
 import { EASE, EASE_EXPO } from '../../lib/animations'
 import SplitText from '../ui/SplitText'
-import SketchFrame from '../ui/SketchFrame'
 import Button from '../ui/Button'
 
 /** Round badge with text running along its edge, spinning slowly. */
@@ -18,7 +17,7 @@ function ScrollBadge({ onClick }) {
           <path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
         </defs>
         <text className="fill-current text-[8.5px] uppercase tracking-[0.32em]" style={{ fontFamily: 'Manrope' }}>
-          <textPath href="#badge-circle">Scroll · Discover · LAAD · Dubai ·</textPath>
+          <textPath href="#badge-circle">Scroll · Discover · Apex Aora · Dubai ·</textPath>
         </text>
       </svg>
       <span className="absolute inset-[34%] flex items-center justify-center rounded-full border border-accent text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-ink">
@@ -82,18 +81,12 @@ export default function Hero() {
           />
         </motion.div>
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,11,11,0.8)_0%,rgba(11,11,11,0.25)_38%,rgba(11,11,11,0.55)_70%,rgba(11,11,11,0.95)_100%)]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_60%,transparent_30%,rgba(11,11,11,0.6)_100%)]" />
-
-      {/* Sketched frame echoing the logo */}
-      <div className="pointer-events-none absolute right-[7%] top-[16%] -z-10 hidden h-[56%] w-[28%] text-accent/40 lg:block">
-        <SketchFrame className="h-full w-full" draw="mount" play={ready} delay={0.6} strokeWidth={1.2} />
-      </div>
-
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,20,0.8)_0%,rgba(10,10,20,0.25)_38%,rgba(10,10,20,0.55)_70%,rgba(10,10,20,0.95)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_60%,transparent_30%,rgba(10,10,20,0.6)_100%)]" />
 
       <motion.div style={{ y: copyY, opacity: copyOpacity }} className="container-site flex flex-1 flex-col justify-end pb-10 pt-32 sm:pb-14">
         <motion.p
-          className="label flex items-center gap-4 text-accent"
+          className="label flex items-center gap-4 text-accent-light"
           initial={{ opacity: 0, x: -20 }}
           animate={ready ? { opacity: 1, x: 0 } : undefined}
           transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
@@ -151,7 +144,7 @@ export default function Hero() {
               <span className="label text-[10px] text-white/75">{p}</span>
             </li>
           ))}
-          <li className="label ml-auto hidden text-[10px] text-white/40 md:block">Est. 15+ Years</li>
+          <li className="label ml-auto hidden text-[10px] text-white/40 md:block">Architecture · Interiors</li>
         </motion.ul>
       </motion.div>
       <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-20 bg-black" />

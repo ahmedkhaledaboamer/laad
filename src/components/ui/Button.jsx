@@ -1,7 +1,7 @@
 import Magnetic from './Magnetic'
 
 const VARIANTS = {
-  light: { base: 'bg-accent text-ink', sweep: 'bg-white', hover: 'hover:text-ink' },
+  light: { base: 'bg-brand text-white', sweep: 'bg-white', hover: 'hover:text-ink' },
   outline: { base: 'border border-white/35 text-white', sweep: 'bg-white', hover: 'hover:text-ink' },
   'light-outline': { base: 'border border-accent text-accent', sweep: 'bg-accent', hover: 'hover:text-ink' },
   dark: { base: 'bg-ink text-white', sweep: 'bg-accent', hover: 'hover:text-ink' },

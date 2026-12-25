@@ -1,5 +1,5 @@
 {
-  "name": "laad-website",
+  "name": "apex-aora-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "framer-motion": "^11.18.2",
     "lenis": "^1.1.20",
     "lucide-react": "^0.468.0",

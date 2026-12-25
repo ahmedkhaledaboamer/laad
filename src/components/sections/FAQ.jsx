@@ -14,11 +14,11 @@ export default function FAQ() {
     <section id="faq" className="relative bg-bone py-28 sm:py-36 lg:py-44">
       <div className="container-site grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeader n="10" label="Questions" title="Before you" accent="begin." />
+          <SectionHeader n="08" label="Questions" title="Before you" accent="begin." />
           <Reveal delay={0.2} className="mt-10 space-y-3">
             <p className="text-[15px] leading-relaxed text-mute">Still wondering where to start?</p>
             <div className="flex flex-wrap gap-2 pt-2">
-              <a href="/ai" className="rounded-full border border-ink/20 px-5 py-2.5 text-[13px] transition-colors hover:border-ink">Ask LAAD AI</a>
+              <a href="/ai" className="rounded-full border border-ink/20 px-5 py-2.5 text-[13px] transition-colors hover:border-ink">Ask Apex Aora AI</a>
               <a href="/consult" className="rounded-full bg-ink px-5 py-2.5 text-[13px] text-white transition-opacity hover:opacity-85">Book a designer</a>
             </div>
           </Reveal>

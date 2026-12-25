@@ -5,7 +5,7 @@ const sk = (name) => `/images/sketch/${name}-sketch.webp`
 
 /**
  * Design tools, step by step: six steps, each with its tools and what each way of working
- * gives you at that step (`diy` online, `designer` with a LAAD designer).
+ * gives you at that step (`diy` online, `designer` with an Apex Aora designer).
  *
  * A tool takes its colour from its `family` (its own step unless set), and shows `media`:
  *   single   one image, with an optional overlay ('pins' | 'share')
@@ -36,7 +36,7 @@ export const toolSteps = [
     key: 'create',
     name: 'Create',
     unit: 'tools',
-    diy: 'Options in minutes with LAAD AI',
+    diy: 'Options in minutes with Apex Aora AI',
     designer: 'First concepts from your designer',
     tools: [
       { name: 'Design options', text: 'See several design directions for the same brief, side by side.', media: { mode: 'pair', main: { src: IMG.cinemaLounge }, inset: { src: IMG.cinemaSeating }, insetLabel: 'The starting space', mainLabel: 'Another option for the same brief' } },
@@ -53,8 +53,8 @@ export const toolSteps = [
     diy: 'Refine as often as you like',
     designer: 'Revisions with your designer',
     tools: [
-      // The patch covers the hearth wall above the mantel shelf.
-      { name: 'Localised editing', text: 'Mark one area and change it. The rest of the image stays as it is.', media: { mode: 'compare', before: { src: IMG.livingOak }, after: { src: IMG.livingOak, patch: { clip: 'inset(0 38.3% 80.6% 36.1%)', filter: 'sepia(0.6) saturate(0.75) brightness(2.2) contrast(0.82)' } }, beforeLabel: 'Original', afterLabel: 'Hearth wall in limed oak' } },
+      // The patch covers the timber wall, up to the painting.
+      { name: 'Localised editing', text: 'Mark one area and change it. The rest of the image stays as it is.', media: { mode: 'compare', before: { src: IMG.livingOak }, after: { src: IMG.livingOak, patch: { clip: 'polygon(76.8% 15.4%, 92.5% 0%, 100% 0%, 100% 19.5%, 92% 23%, 90.2% 62%, 83.2% 59.5%, 82.6% 50.2%, 79.4% 47.4%, 76.8% 48.6%)', filter: 'saturate(0.38) brightness(1.4) contrast(0.82)' } }, beforeLabel: 'Original', afterLabel: 'Timber wall in limed oak' } },
       { name: 'Object editing', text: 'Swap furniture, lighting and finishes, one piece at a time.', media: { mode: 'pair', main: { src: IMG.homeSpa }, inset: { src: IMG.spaLoungers }, insetLabel: 'The pieces to explore', mainLabel: 'The furnished space' } },
       { name: 'Upscale to 4K', text: 'Sharpen an image to 4K for presentations and print.', media: { mode: 'pair', main: { src: IMG.glassVilla }, inset: { src: IMG.glassVilla, look: 'soft' }, insetLabel: 'Before upscaling', mainLabel: 'Upscaled to 4K' } },
       { name: 'Day / Night', text: 'See the same space in daylight, at golden hour or after dark.', media: { mode: 'compare', before: { src: IMG.vision }, after: { src: IMG.vision, look: 'night' }, beforeLabel: 'Daylight', afterLabel: 'Evening' } },
@@ -78,11 +78,11 @@ export const toolSteps = [
     name: 'Source',
     unit: 'tools',
     diy: 'Your schedule builds itself',
-    designer: 'Sourced through the LA Group',
+    designer: 'Sourced by your designer',
     tools: [
       { name: 'FF&E intelligence', text: 'Every piece of furniture, fixture and equipment identified, with sourcing and cost.', media: { mode: 'single', main: { src: IMG.livingOak }, overlay: 'pins', mainLabel: 'Every piece identified' } },
       { name: 'Material board', text: 'The stone, timber, metal and fabric of a design, together on one board.', media: { mode: 'pair', main: { board: 'materials' }, inset: { src: IMG.livingOak }, insetLabel: 'The interior direction', mainLabel: 'Material board' } },
-      { name: 'Custom furniture', text: 'Pieces drawn for one room, then made to measure by LAAD.', media: { mode: 'pair', main: { src: IMG.cinemaSeating }, inset: { src: sk('seating') }, insetLabel: 'The drawing', mainLabel: 'Made for the room' } },
+      { name: 'Custom furniture', text: 'Pieces drawn for one room, then made to measure by Apex Aora.', media: { mode: 'pair', main: { src: IMG.cinemaSeating }, inset: { src: sk('seating') }, insetLabel: 'The drawing', mainLabel: 'Made for the room' } },
     ],
   },
   {
@@ -110,16 +110,16 @@ export const moodPalette = byId(PALETTES, 'sand')
  */
 export const ffe = {
   image: IMG.livingOak,
-  alt: 'Living room with an oak hearth wall, linen sofas, glass tables and woven chairs',
+  alt: 'Living room with a timber wall, a stone fireplace, a grey modular sofa and a marble coffee table',
   items: [
-    { code: 'WL-01', x: 49, y: 17, category: 'Wall finish', name: 'Hearth feature wall', material: 'Smoked oak', finish: 'Vertical boards, matte oil', swatch: '#4a3527', qty: 1, unit: 'lot', price: 38500, source: 'LAAD joinery', sourceNote: 'Made to measure, flue and storage concealed', options: [['Walnut slats', 'Warmer, with integrated LED lines'], ['Travertine cladding', 'Honed stone, book-matched joints'], ['Fluted microcement', 'Seamless, lower maintenance']] },
-    { code: 'ST-01', x: 31, y: 21, category: 'Joinery', name: 'Floating staircase', material: 'Oak treads', finish: 'Cantilevered, frameless glass rail', swatch: '#b48a5a', qty: 1, unit: 'flight', price: 64000, source: 'LAAD design, local fabricator', sourceNote: 'Structural design coordinated by LAAD', options: [['Folded steel', 'Black powder-coat, open risers'], ['Stone-clad', 'Limestone treads on a steel spine']] },
-    { code: 'SF-01', x: 17, y: 38, category: 'Seating', name: 'Low lounge sofa', material: 'Natural linen', finish: 'Washed white, oak plinth', swatch: '#e9e4da', qty: 2, unit: 'pcs', price: 14200, source: 'LAAD bespoke', sourceNote: 'Depth and height drawn for this room', options: [['Bouclé upholstery', 'Softer texture, same frame'], ['Performance linen', 'Stain resistant for families']] },
-    { code: 'TB-01', x: 50, y: 39, category: 'Table', name: 'Twin coffee tables', material: 'Glass & black steel', finish: 'Clear glass top, satin black frame', swatch: '#2b2b2b', qty: 2, unit: 'pcs', price: 4800, source: 'LAAD bespoke', sourceNote: 'Two tables, so the room can be rearranged', options: [['Travertine top', 'Heavier, sculptural look'], ['Smoked oak top', 'Matches the hearth wall']] },
-    { code: 'CH-01', x: 79, y: 37, category: 'Seating', name: 'Woven lounge chair', material: 'Rattan & steel', finish: 'Hand-woven shell, black frame', swatch: '#8a6a48', qty: 2, unit: 'pcs', price: 6900, source: 'Curated by LAAD', sourceNote: 'Selected from the LAAD supplier library', options: [['Leather sling chair', 'Cognac leather, steel frame'], ['Upholstered tub chair', 'Bouclé, swivel base']] },
-    { code: 'TR-01', x: 92, y: 45, category: 'Accessory', name: 'Bar trolley', material: 'Black steel & glass', finish: 'Two tiers, castors', swatch: '#1d1d1d', qty: 1, unit: 'pc', price: 3200, source: 'Curated by LAAD', sourceNote: 'Matches the coffee-table frame', options: [['Brushed bronze', 'Warmer metal finish'], ['Built-in bar', 'Joinery unit with wine storage']] },
-    { code: 'TX-01', x: 27, y: 43, category: 'Textile', name: 'Knitted throw', material: 'Wool blend', finish: 'Chunky knit, charcoal', swatch: '#5b5b5b', qty: 2, unit: 'pcs', price: 650, source: 'Styling package', sourceNote: 'Part of the LAAD styling at handover', options: [['Cashmere throw', 'Lighter, finer weave'], ['Linen throw', 'Cooler for summer']] },
-    { code: 'FL-01', x: 62, y: 72, category: 'Flooring', name: 'Wide-plank floor', material: 'Walnut engineered wood', finish: 'Brushed, natural oil', swatch: '#5a3b26', qty: 85, unit: 'm²', price: 420, source: 'LA Trading', sourceNote: 'Supplied and installed through the LA Group', options: [['Oak herringbone', 'Lighter, classic pattern'], ['Large-format porcelain', 'Wood look, water resistant']] },
+    { code: 'WL-01', x: 84, y: 34, category: 'Wall finish', name: 'Timber feature wall', material: 'Spotted gum', finish: 'Horizontal boards, matte oil', swatch: '#a4602f', qty: 1, unit: 'lot', price: 38500, source: 'Apex Aora joinery', sourceNote: 'Made to measure, with concealed fixings', options: [['Walnut slats', 'Darker, with integrated LED lines'], ['Limed oak', 'Lighter and cooler'], ['Fluted microcement', 'Seamless, lower maintenance']] },
+    { code: 'FP-01', x: 65.5, y: 34, category: 'Wall finish', name: 'Fireplace wall', material: 'Split-face stone', finish: 'Grey mosaic, inset fire', swatch: '#8d8f90', qty: 1, unit: 'lot', price: 46000, source: 'Apex Aora design, local fabricator', sourceNote: 'Flue and services coordinated by Apex Aora', options: [['Travertine cladding', 'Honed stone, book-matched joints'], ['Large-format porcelain', 'Stone look, thinner and lighter']] },
+    { code: 'SF-01', x: 30, y: 63, category: 'Seating', name: 'Modular sofa', material: 'Linen blend', finish: 'Light grey, with ottoman', swatch: '#cfcecb', qty: 1, unit: 'set', price: 28400, source: 'Apex Aora bespoke', sourceNote: 'Depth and length drawn for this room', options: [['Bouclé upholstery', 'Softer texture, same frame'], ['Performance linen', 'Stain resistant for families']] },
+    { code: 'TB-01', x: 56, y: 73, category: 'Table', name: 'Marble coffee table', material: 'Marble & white steel', finish: 'Honed top, wire base', swatch: '#ecebe8', qty: 1, unit: 'pc', price: 6800, source: 'Apex Aora bespoke', sourceNote: 'Sized to leave a clear path around the sofa', options: [['Travertine top', 'Warmer, sculptural look'], ['Smoked oak top', 'Matches the timber wall']] },
+    { code: 'TB-02', x: 67, y: 72, category: 'Table', name: 'Pedestal side table', material: 'Black marble & steel', finish: 'Satin top, polished base', swatch: '#1c1c1c', qty: 1, unit: 'pc', price: 3200, source: 'Curated by Apex Aora', sourceNote: 'Moves wherever it is needed', options: [['Brushed bronze', 'Warmer metal finish'], ['Solid oak', 'Softer, natural look']] },
+    { code: 'ST-01', x: 54, y: 52, category: 'Seating', name: 'Timber bar stool', material: 'Solid oak', finish: 'Clear matte lacquer', swatch: '#b98652', qty: 4, unit: 'pcs', price: 1450, source: 'Curated by Apex Aora', sourceNote: 'Counter height, checked against the island', options: [['Leather seat', 'Cognac leather, oak legs'], ['Black steel frame', 'Slimmer, matches the pendants']] },
+    { code: 'JN-01', x: 88, y: 69, category: 'Joinery', name: 'Floating bench', material: 'Oak & black lacquer', finish: 'Wall-hung, push-to-open drawers', swatch: '#26221f', qty: 1, unit: 'lot', price: 22500, source: 'Apex Aora joinery', sourceNote: 'Seating on top, storage below', options: [['All-oak fronts', 'Blends into the timber wall'], ['Stone top', 'Honed limestone, eased edge']] },
+    { code: 'RG-01', x: 76, y: 91, category: 'Textile', name: 'Woven area rug', material: 'Wool', finish: 'Chunky flat weave, grey', swatch: '#8f8d8b', qty: 1, unit: 'pc', price: 9800, source: 'Curated by Apex Aora', sourceNote: 'Cut to the seating area', options: [['Hand-tufted wool', 'Deeper pile, softer underfoot'], ['Indoor-outdoor weave', 'Easier to clean for families']] },
   ],
 }
 

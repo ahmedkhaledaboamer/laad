@@ -1,16 +1,16 @@
 /* Design tools: six coloured steps, a panel tinted by the chosen tool, and its media. */
 
 .tl {
-  --tl-white: #fbfaf6;
-  --tl-paper: #f4f1e8;
-  --tl-line: #ddd8ca;
-  --tl-line-soft: #eeeae0;
-  --tl-ink: #1c1b19;
-  --tl-ink-soft: #4a473f;
-  --tl-muted: #5e5a50;
-  --tl-shade: #141217;
+  --tl-white: #fbfaff;
+  --tl-paper: #f4f3fa;
+  --tl-line: #d8d4e8;
+  --tl-line-soft: #e9e6f4;
+  --tl-ink: #171626;
+  --tl-ink-soft: #444158;
+  --tl-muted: #57546a;
+  --tl-shade: #12111d;
   --tl-tool-ink: oklch(0.23 0.025 210);
-  --tl-link: #7f6133;
+  --tl-link: #6a2c9c;
   --tl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --tl-dur: 0.22s;
   background: var(--tl-white);
@@ -26,9 +26,9 @@
   --t-tone: color-mix(in oklab, var(--t-end) var(--t-step), var(--t-start));
 }
 .tl-color[data-family='bring'] {
-  --t-start: #e7d7b8;
-  --t-end: #f4ede0;
-  --t-deep: #7f6133;
+  --t-start: #d3b6f0;
+  --t-end: #efe6fa;
+  --t-deep: #6a2c9c;
 }
 .tl-color[data-family='edit'] {
   --t-start: oklch(0.62 0.1 182);
@@ -412,7 +412,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #f7f3ea;
+  background: #f4f1fb;
   color: var(--tl-ink);
 }
 .tl-board-title {

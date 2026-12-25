@@ -45,7 +45,7 @@ export async function renderBoard(d) {
     document.fonts.load('italic 400 40px "Cormorant Garamond"'),
     document.fonts.load('600 18px Manrope'),
   ])
-  const [main, second, logo] = await Promise.all([load(space.images[0]), load(space.images[1]), load('/images/logo/laad-logo-black.webp')])
+  const [main, second, logo] = await Promise.all([load(space.images[0]), load(space.images[1]), load('/images/logo/apex-aora-mark.webp')])
 
   const W = 1800
   const H = 1200
@@ -57,11 +57,11 @@ export async function renderBoard(d) {
   ctx.fillRect(0, 0, W, H)
 
   // Header
-  ctx.drawImage(logo, 60, 44, 64, (64 * logo.height) / logo.width)
-  ctx.fillStyle = '#0b0b0b'
+  ctx.drawImage(logo, 60, 48, 128, (128 * logo.height) / logo.width)
+  ctx.fillStyle = '#0a0a14'
   ctx.font = '600 16px Manrope'
   ctx.letterSpacing = '5px'
-  ctx.fillText('LAAD DESIGN STUDIO · CONCEPT BOARD', 150, 84)
+  ctx.fillText('APEX AORA DESIGN STUDIO · CONCEPT BOARD', 212, 84)
   ctx.textAlign = 'right'
   ctx.fillText(`NO. ${d.number}`, W - 60, 84)
   ctx.textAlign = 'left'
@@ -88,7 +88,7 @@ export async function renderBoard(d) {
   ctx.fillStyle = '#5b5b5b'
   ctx.fillText('MATERIALS', 1130, 730)
   ctx.fillText(d.space === 'cinema' || d.space === 'auditorium' ? 'SCALE · SEATS' : 'SCALE · ROOMS', 1470, 730)
-  ctx.fillStyle = '#0b0b0b'
+  ctx.fillStyle = '#0a0a14'
   ctx.font = '400 22px Manrope'
   ctx.letterSpacing = '0px'
   d.materials.slice(0, 5).forEach((m, i) => ctx.fillText(m, 1130, 772 + i * 34))

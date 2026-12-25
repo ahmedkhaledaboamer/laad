@@ -1,6 +1,6 @@
-# LAAD — Website
+# Apex Aora — Website
 
-Live Arc Architecture & Design Consultancy, Dubai.
+Architecture and interior design, Dubai.
 React 18 + Vite + Tailwind CSS 3 + Framer Motion + Lenis (smooth scroll).
 
 ## Run
@@ -16,21 +16,39 @@ npm run build     # production files in dist/
 | What | File |
 |---|---|
 | Phones, email, address, Instagram, taglines | `src/data/siteConfig.js` |
-| Services (16, in 4 groups) | `src/data/services.js` |
-| Portfolio (LAAD + Group projects) | `src/data/projects.js` |
+| Services (in 4 groups) | `src/data/services.js` |
+| Concept Explorer | `src/data/concepts.js` |
 | Team | `src/data/team.js` |
 | Testimonials | `src/data/testimonials.js` |
-| Group companies, counters, About highlights | `src/data/group.js` |
+| Disciplines, About highlights | `src/data/group.js` |
 | All photo URLs | `src/data/images.js` |
-| Brand colours & fonts | `tailwind.config.js` |
+| Brand colours & fonts | `tailwind.config.js` (and `src/styles/*.css`) |
+| Logo mark | `public/images/logo/apex-aora-mark.webp` |
 
-## Before going live — ask LAAD for
+## Apex Aora AI (`/ai`)
 
-1. **Original photos** of the projects, the team portraits (white chair shoot) and the UAE National Day team photo.
-   Put them in `public/images/...` and update `src/data/images.js` (the current images are placeholders).
-2. **Which phone number** stays on the site: +971 55 568 5634 (primary) and/or +971 52 270 3144 (`phoneAlt`).
-3. **Real project names / locations** for the portfolio.
-4. **Confirmed numbers** (projects delivered, clients, awards) to add to the counters in `src/data/group.js`.
+The page sends the visitor's words and photo to `/api/concept`, which asks Claude for a design concept and returns it.
+Without a key, or if Claude is not available, the built-in engine (`src/lib/conceptEngine.js`) answers with a "Quick draft".
+
+1. Create a key in the Claude Console and set a monthly spend limit there.
+2. On this computer: copy `.env.example` to `.env.local`, add the key, restart `npm run dev`.
+3. On Vercel: add `ANTHROPIC_API_KEY` under Project > Settings > Environment Variables, then redeploy.
+
+| What | File |
+|---|---|
+| Instructions to the AI, answer format, visitor limits | `server/concept.js` |
+| Photos the AI may choose from | `src/data/imageLibrary.js` |
+| Browser side and fallback | `src/lib/conceptClient.js` |
+
+Never put the key in `src/` or in a variable that starts with `VITE_`. The function is set up for Vercel; on another host
+the page uses the built-in engine until the function is added there.
+
+## Before going live
+
+1. **Contact details** in `src/data/siteConfig.js`. Until `whatsapp` is set, the forms open WhatsApp with no recipient.
+2. **Domain**: `SITE_URL` in `src/data/seo.js`.
+3. **Images**: photos are free stock (see `IMAGE-SOURCES.md`). Confirm the right to use the hero photo, and replace the rest with your own projects over time.
+4. **Team and testimonials**: both sections are hidden until `team.js` and `testimonials.js` have real entries. When they return, update the section numbers (`n="…"`).
 
 ## Interaction notes
 

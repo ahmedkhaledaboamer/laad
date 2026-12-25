@@ -1,7 +1,7 @@
 import { Building2, Sofa, ClipboardCheck, AudioLines } from 'lucide-react'
 import { IMG } from './images'
 
-/** The 16 services from LAAD's official poster, grouped into four disciplines. */
+/** The 16 services from the studio, grouped into four disciplines. */
 export const services = [
   {
     n: '01',

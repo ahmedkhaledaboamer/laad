@@ -22,7 +22,7 @@ function layer(x, y, w, on, extra = '', delay = 0, radius = 12) {
   }
 }
 
-/** The chosen render, with the edited hearth wall once the edit has been made. */
+/** The chosen render, with the edited timber wall once the edit has been made. */
 function Render({ edited, night }) {
   return (
     <span className="ov-render">
@@ -74,7 +74,7 @@ function Scene({ scene: s }) {
       <span className="ov-chip" style={{ ...show(s === 3), left: `${edit.box.left}%`, top: `${edit.box.top + edit.box.height + 2}%`, transform: s === 3 ? 'none' : 'translateY(10px)' }}>
         {edit.label}
       </span>
-      <div className="ov-cursor" style={{ ...show(s === 3), transform: s === 3 ? 'translate(54%, 16%)' : 'translate(80%, 70%)' }}>
+      <div className="ov-cursor" style={{ ...show(s === 3), transform: s === 3 ? 'translate(74%, 38%)' : 'translate(80%, 70%)' }}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 3l7 18 2.5-7.5L21 11z" />
         </svg>
@@ -247,7 +247,7 @@ export default function HowItWorks() {
         </Reveal>
 
         <Reveal className="ov-crop mt-14">
-          <div className="ov-frame" role="img" aria-label="Animation: a sketch is uploaded, LAAD AI proposes options, one is chosen, edited, relit, animated, its furniture is scheduled, and it is shared" {...hold}>
+          <div className="ov-frame" role="img" aria-label="Animation: a sketch is uploaded, Apex Aora AI proposes options, one is chosen, edited, relit, animated, its furniture is scheduled, and it is shared" {...hold}>
             <Scene scene={scene} />
           </div>
           {!reduce && (

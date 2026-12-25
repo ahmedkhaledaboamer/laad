@@ -4,19 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0b0b0b',
-        charcoal: '#141414',
-        graphite: '#1d1d1d',
-        paper: '#f4f1ea',
-        bone: '#e8e2d6',
-        // Bronze-gold accent: the LAAD signature colour on black and white.
+        // Sampled from the logo: violet to blue on a deep night navy.
+        ink: '#0a0a14',
+        charcoal: '#11111f',
+        graphite: '#1a1a2c',
+        paper: '#f4f3fa',
+        bone: '#e4e1f1',
         accent: {
-          DEFAULT: '#b08d57',
-          light: '#cfb07c',
-          deep: '#7f6133',
+          DEFAULT: '#a970ee',
+          light: '#cda6ff',
+          deep: '#6a2c9c',
         },
-        mute: '#5c5952',
-        'mute-dark': '#a29e96',
+        azure: {
+          DEFAULT: '#3f97f5',
+          light: '#6cc8ff',
+          deep: '#1a55b0',
+        },
+        mute: '#57546a',
+        'mute-dark': '#a3a0b8',
+      },
+      backgroundImage: {
+        // White text stays readable along the whole gradient.
+        brand: 'linear-gradient(100deg, #8a3bb6 0%, #4d4cc2 52%, #1b66c4 100%)',
+        'brand-bright': 'linear-gradient(90deg, #b45fe0 0%, #5b7cf0 55%, #45c4ff 100%)',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', '"Times New Roman"', 'serif'],

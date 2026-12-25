@@ -45,8 +45,8 @@ export default function Navbar() {
         }`}
       >
         <nav className="container-site flex h-[84px] items-center justify-between gap-6">
-          <a href="/" aria-label="LAAD — home" className="relative z-[70]">
-            <Logo className="h-12 sm:h-[52px]" withTagline />
+          <a href="/" aria-label="Apex Aora — home" className="relative z-[70]">
+            <Logo className="h-10 sm:h-[50px]" withName />
           </a>
 
           <ul className="hidden items-center gap-7 lg:flex 2xl:gap-9">

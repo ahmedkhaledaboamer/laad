@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { IMG } from '../../data/images'
-import SketchFrame from '../ui/SketchFrame'
+import InfinityLine from '../ui/InfinityLine'
 
 const QUOTE = 'Design is not a decorative layer. It is the core of the experience.'
 
@@ -38,8 +38,8 @@ export default function Philosophy() {
           style={{ scale: bgScale, opacity: bgOpacity }}
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(88vw,780px)] -translate-x-1/2 -translate-y-1/2 text-white/[0.12]">
-          <SketchFrame className="h-full w-full" strokeWidth={1.3} draw={frameDraw} />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[min(96vw,1300px)] -translate-x-1/2 -translate-y-1/2 opacity-30">
+          <InfinityLine className="h-auto w-full" strokeWidth={0.5} draw={frameDraw} />
         </div>
 
         <div className="relative mx-auto max-w-5xl px-6 text-center">
@@ -59,7 +59,7 @@ export default function Philosophy() {
           <motion.div style={{ opacity: bylineOpacity, y: bylineY }}>
             <div className="mt-12 flex items-center justify-center gap-4">
               <span className="h-px w-10 bg-accent" />
-              <cite className="label not-italic text-white/80">Nijas Ebrahim — Design Director</cite>
+              <cite className="label not-italic text-white/80">Apex Aora — Design Philosophy</cite>
               <span className="h-px w-10 bg-accent" />
             </div>
             <p className="mx-auto mt-10 max-w-xl text-[17px] leading-relaxed text-mute-dark">

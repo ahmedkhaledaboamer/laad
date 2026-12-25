@@ -295,7 +295,7 @@ function sourcesOf(step) {
   return out
 }
 
-/** Every LAAD design tool, grouped by the six steps of a project. */
+/** Every Apex Aora design tool, grouped by the six steps of a project. */
 export default function DesignTools() {
   const [stepIndex, setStepIndex] = useState(0)
   const [toolIndex, setToolIndex] = useState(0)
@@ -333,7 +333,7 @@ export default function DesignTools() {
           <SectionHeader n="02" label="Design Tools" title="Every tool," accent="step by step." className="lg:col-span-8" />
           <Reveal delay={0.2} className="lg:col-span-4">
             <p className="max-w-[420px] text-[16px] leading-relaxed text-[var(--tl-muted)]">
-              {WORDS[TOOL_COUNT] ?? TOOL_COUNT} tools across the {WORDS[toolSteps.length].toLowerCase()} steps of a LAAD project. Choose a step, then a tool.
+              {WORDS[TOOL_COUNT] ?? TOOL_COUNT} tools across the {WORDS[toolSteps.length].toLowerCase()} steps of an Apex Aora project. Choose a step, then a tool.
             </p>
           </Reveal>
         </div>
@@ -396,7 +396,7 @@ export default function DesignTools() {
                 </dt>
                 <dd>{step.diy}</dd>
                 <dt>
-                  <a href="/consult">LAAD Designer</a>
+                  <a href="/consult">Apex Aora Designer</a>
                 </dt>
                 <dd>{step.designer}</dd>
               </dl>

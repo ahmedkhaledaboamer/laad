@@ -5,6 +5,8 @@ import Reveal from '../ui/Reveal'
 
 export default function Team() {
   const [lead, ...rest] = team
+  if (!lead) return null
+
   return (
     <section id="team" className="relative bg-paper py-28 sm:py-36 lg:py-44">
       <div className="container-site">

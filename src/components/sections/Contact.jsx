@@ -51,13 +51,11 @@ export default function Contact() {
   const [type, setType] = useState('Villa')
   const [sent, setSent] = useState(false)
 
-  // Gold light follows the pointer across the section.
-
   const onSubmit = (e) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const lines = [
-      'Hello LAAD, I would like to book a free design consultation.',
+      'Hello Apex Aora, I would like to book a free design consultation.',
       '',
       `Name: ${f.get('name')}`,
       f.get('phone') && `Phone: ${f.get('phone')}`,
@@ -76,13 +74,13 @@ export default function Contact() {
       className="relative overflow-hidden bg-ink py-28 text-white sm:py-36 lg:py-44"
     >
       <div className="container-site relative">
-        <SectionLabel n="11" tone="light">
+        <SectionLabel n="09" tone="light">
           Contact
         </SectionLabel>
         <h2 className="mt-10 max-w-6xl font-serif text-[clamp(2.8rem,7.4vw,7rem)] font-light leading-[0.95] tracking-[-0.025em]">
           <SplitText text="Book a Free Design" />{' '}
           <ScribbleUnderline>
-            <SplitText text="Consultation." wordClassName="italic text-accent-light" delay={0.24} />
+            <SplitText text="Consultation." wordClassName="italic text-brand" delay={0.24} />
           </ScribbleUnderline>
         </h2>
         <Reveal delay={0.2}>
@@ -106,11 +104,17 @@ export default function Contact() {
                   </span>
                   <p className="mt-8 font-serif text-5xl font-light">Thank you.</p>
                   <p className="mt-4 max-w-md text-[16px] leading-relaxed text-mute-dark">
-                    WhatsApp opened with your details ready to send. Prefer email? Write to{' '}
-                    <a href={`mailto:${siteConfig.email}`} className="text-accent underline-offset-4 hover:underline">
-                      {siteConfig.email}
-                    </a>
-                    .
+                    WhatsApp opened with your details ready to send.
+                    {siteConfig.email && (
+                      <>
+                        {' '}
+                        Prefer email? Write to{' '}
+                        <a href={`mailto:${siteConfig.email}`} className="text-accent underline-offset-4 hover:underline">
+                          {siteConfig.email}
+                        </a>
+                        .
+                      </>
+                    )}
                   </p>
                   <button type="button" onClick={() => setSent(false)} className="label mt-10 text-[10px] text-white/60 hover:text-accent">
                     ← Send another request
@@ -159,22 +163,20 @@ export default function Contact() {
 
           <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9">
             <dl className="border-t border-white/10">
-              <Detail icon={Phone} term="Phone & WhatsApp">
-                <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>
-                <br />
-                <a href={`tel:${siteConfig.phoneAlt.tel}`} className="text-white/60">
-                  {siteConfig.phoneAlt.display}
-                </a>
-              </Detail>
-              <Detail icon={Mail} term="Email">
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              </Detail>
+              {siteConfig.phone && (
+                <Detail icon={Phone} term="Phone & WhatsApp">
+                  <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>
+                </Detail>
+              )}
+              {siteConfig.email && (
+                <Detail icon={Mail} term="Email">
+                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                </Detail>
+              )}
               <Detail icon={MapPin} term="Studio">
-                <a href={siteConfig.mapUrl} target="_blank" rel="noreferrer">
-                  {siteConfig.address[0]}
-                  <br />
-                  {siteConfig.address[1]}
-                </a>
+                {siteConfig.address.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
               </Detail>
             </dl>
             <p className="mt-8 text-[14px] leading-relaxed text-mute-dark">

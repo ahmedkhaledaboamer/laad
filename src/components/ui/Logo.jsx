@@ -1,21 +1,14 @@
 /**
- * The original LAAD logo (LA / AD in a hand-sketched square).
- * tone="light" → white logo for dark backgrounds, tone="dark" → black logo.
+ * The logo mark (symbol only), which works on dark and light backgrounds.
+ * withName adds the company name beside it.
  */
-export default function Logo({ tone = 'light', className = 'h-12', withTagline = false }) {
-  const src = tone === 'light' ? '/images/logo/laad-logo-white.webp' : '/images/logo/laad-logo-black.webp'
+export default function Logo({ className = 'h-12', withName = false }) {
   return (
-    <span className="inline-flex items-center gap-4">
-      <img src={src} alt="LAAD" className={`w-auto select-none ${className}`} draggable="false" />
-      {withTagline && (
-        <span
-          className={`label hidden whitespace-nowrap border-l pl-4 text-[9px] leading-[1.9] tracking-[0.3em] xl:inline-block ${
-            tone === 'light' ? 'border-white/20 text-white/60' : 'border-ink/20 text-ink/60'
-          }`}
-        >
-          Architecture
-          <br />
-          Interior · Consultancy
+    <span className="inline-flex items-center gap-3">
+      <img src="/images/logo/apex-aora-mark.webp" alt="Apex Aora" width="900" height="395" className={`w-auto select-none ${className}`} draggable="false" />
+      {withName && (
+        <span aria-hidden="true" className="whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.26em] text-white lg:hidden xl:inline">
+          Apex Aora
         </span>
       )}
     </span>

@@ -9,7 +9,7 @@ import { waLink } from '../data/siteConfig'
 import { EASE } from '../lib/animations'
 import PageHeader from '../components/ui/PageHeader'
 
-const STORE = 'laad-studio-designs'
+const STORE = 'apex-aora-studio-designs'
 const readSaved = () => {
   try {
     return JSON.parse(localStorage.getItem(STORE) || '[]')
@@ -85,7 +85,7 @@ export default function DesignStudio() {
       const url = await renderBoard(design)
       const a = document.createElement('a')
       a.href = url
-      a.download = `LAAD-concept-${design.number}.png`
+      a.download = `Apex-Aora-concept-${design.number}.png`
       a.click()
       setToast('Concept board downloaded')
     } catch {
@@ -120,7 +120,7 @@ export default function DesignStudio() {
     localStorage.setItem(STORE, JSON.stringify(next))
   }
 
-  const summary = `Hello LAAD, I designed a concept in your Design Studio:\n\n${design.name} (No. ${design.number})\nSpace: ${byId(SPACES, space).label}\nStyle: ${st.label}\nPalette: ${pal.label}\nMaterials: ${materials.join(', ')}\nScale: ${area} m², ${rooms} ${isVenue ? 'seats' : 'rooms'}${notes ? `\nNotes: ${notes}` : ''}\n\nI'd like to take it further.`
+  const summary = `Hello Apex Aora, I designed a concept in your Design Studio:\n\n${design.name} (No. ${design.number})\nSpace: ${byId(SPACES, space).label}\nStyle: ${st.label}\nPalette: ${pal.label}\nMaterials: ${materials.join(', ')}\nScale: ${area} m², ${rooms} ${isVenue ? 'seats' : 'rooms'}${notes ? `\nNotes: ${notes}` : ''}\n\nI'd like to take it further.`
   const consultHref = `/consult?concept=${encodeURIComponent(`${design.name} (No. ${design.number})`)}`
   const aiHref = `/ai?prompt=${encodeURIComponent(`I'm working on a ${st.label.toLowerCase()} ${byId(SPACES, space).label.toLowerCase()} of about ${area} m² with ${materials.join(', ').toLowerCase()}. ${notes} Can you suggest a concept?`)}`
 
@@ -130,7 +130,7 @@ export default function DesignStudio() {
         label="Option 01 · DIY Design Studio"
         title="Shape your idea."
         accent="See it come to life."
-        text="Choose a space, a style, a palette and the materials you love. Your concept board builds itself as you go — save it, download it, or send it to a LAAD designer."
+        text="Choose a space, a style, a palette and the materials you love. Your concept board builds itself as you go — save it, download it, or send it to an Apex Aora designer."
       />
 
       <div className="container-site grid gap-12 pb-32 lg:grid-cols-12">
@@ -251,7 +251,7 @@ export default function DesignStudio() {
             <motion.div layout className="bg-paper p-5 text-ink shadow-[0_40px_100px_-40px_rgba(0,0,0,0.8)] sm:p-8">
               <div className="flex items-center justify-between border-b border-ink/15 pb-4">
                 <span className="flex items-center gap-3">
-                  <img loading="lazy" decoding="async" src="/images/logo/laad-logo-black.webp" alt="LAAD" className="h-8 w-auto" />
+                  <img loading="lazy" decoding="async" src="/images/logo/apex-aora-mark.webp" alt="Apex Aora" className="h-8 w-auto" />
                   <span className="label hidden text-[9px] text-ink/60 sm:inline">Concept Board</span>
                 </span>
                 <span className="label text-[10px] text-ink/60">No. {design.number}</span>
@@ -362,7 +362,7 @@ export default function DesignStudio() {
               </a>
             </div>
             <a href={aiHref} className="mt-3 flex items-center justify-center gap-2 py-3 text-[13px] text-white/60 transition-colors hover:text-white">
-              <Sparkles className="h-4 w-4" strokeWidth={1.25} /> Ask LAAD AI to develop this concept
+              <Sparkles className="h-4 w-4" strokeWidth={1.25} /> Ask Apex Aora AI to develop this concept
             </a>
 
             {saved.length > 0 && (

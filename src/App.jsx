@@ -19,7 +19,7 @@ const DesignStudio = lazy(() => import('./pages/DesignStudio'))
 const AIConsultation = lazy(() => import('./pages/AIConsultation'))
 const BookConsultation = lazy(() => import('./pages/BookConsultation'))
 
-const INTRO_KEY = 'laad-intro-seen'
+const INTRO_KEY = 'apex-aora-intro-seen'
 
 /** Dark panel that lifts away each time a new page appears. */
 function PageCurtain({ path }) {

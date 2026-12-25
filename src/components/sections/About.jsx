@@ -28,7 +28,7 @@ export default function About() {
 
       <div className="container-site relative grid gap-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <SectionLabel n="05">About LAAD</SectionLabel>
+          <SectionLabel n="05">About Apex Aora</SectionLabel>
           <h2 className="h-display mt-10 text-ink">
             <SplitText text="Architecture and interior design, under" />{' '}
             <ScribbleUnderline>
@@ -39,7 +39,7 @@ export default function About() {
           <div className="mt-12 grid gap-8 text-[17px] leading-[1.8] text-mute md:grid-cols-2 md:gap-10">
             <Reveal delay={0.1}>
               <p>
-                <span className="font-semibold text-ink">LAAD</span> is an architecture consultancy and interior design
+                <span className="font-semibold text-ink">Apex Aora</span> is an architecture consultancy and interior design
                 studio based in Dubai, working across the UAE and the GCC. Architects and interior designers sit in the
                 same office and take every project from design to handover — so nothing gets lost between teams.
               </p>
@@ -78,11 +78,11 @@ export default function About() {
             <Reveal className="absolute -bottom-6 -right-6 h-full w-full border border-ink/25 sm:-bottom-8 sm:-right-8" y={0}>
               <span />
             </Reveal>
-            <ParallaxImage src={IMG.about} alt="Contemporary villa facade designed by LAAD" className="aspect-[4/5] w-full" imgClassName="grayscale" />
+            <ParallaxImage src={IMG.about} alt="Contemporary house with dark cladding and warm timber at dusk" className="aspect-[4/5] w-full" imgClassName="grayscale" />
           </div>
 
           <motion.div style={{ y: floatY }} className="absolute -left-10 bottom-[-12%] z-10 hidden w-[46%] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] sm:block lg:-left-24">
-            <ParallaxImage src={IMG.aboutDetail} alt="Luxury residential interior" className="aspect-[3/4] w-full" imgClassName="grayscale" amount={10} />
+            <ParallaxImage src={IMG.aboutDetail} alt="Living room with a crystal chandelier and marble walls" className="aspect-[3/4] w-full" imgClassName="grayscale" amount={10} />
           </motion.div>
 
           {/* Rotating seal */}
@@ -96,8 +96,7 @@ export default function About() {
               </text>
             </svg>
             <span className="text-center font-serif leading-none">
-              <span className="block text-4xl">15+</span>
-              <span className="label text-[8px] text-white/60">Years</span>
+              <img src="/images/logo/apex-aora-mark.webp" alt="" loading="lazy" className="w-16 sm:w-[72px]" />
             </span>
           </div>
         </div>

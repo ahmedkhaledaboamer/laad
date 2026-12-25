@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useState } from 'react'
-import { waLink } from '../../data/siteConfig'
+import { siteConfig, waLink } from '../../data/siteConfig'
 import Magnetic from '../ui/Magnetic'
 
 function WhatsAppIcon({ className = '' }) {
@@ -17,6 +17,8 @@ export default function WhatsAppButton() {
   const [show, setShow] = useState(false)
   useMotionValueEvent(scrollY, 'change', (y) => setShow(y > window.innerHeight * 0.6))
 
+  if (!siteConfig.whatsapp) return null
+
   return (
     <AnimatePresence>
       {show && (
@@ -29,12 +31,12 @@ export default function WhatsAppButton() {
         >
           <Magnetic strength={0.4}>
             <a
-              href={waLink("Hello LAAD, I'd like to book a free design consultation.")}
+              href={waLink("Hello Apex Aora, I'd like to book a free design consultation.")}
               target="_blank"
               rel="noreferrer"
-              aria-label="Chat with LAAD on WhatsApp"
+              aria-label="Chat with Apex Aora on WhatsApp"
 
-              className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-accent text-ink shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:bg-white sm:h-16 sm:w-16"
+              className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition-[filter] duration-300 hover:brightness-125 sm:h-16 sm:w-16"
             >
               <span className="absolute inset-0 animate-pulse-ring rounded-full border border-accent" />
               <WhatsAppIcon className="relative h-6 w-6 sm:h-7 sm:w-7" />

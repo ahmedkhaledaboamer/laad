@@ -1,10 +1,10 @@
 export const siteConfig = {
-  name: 'LAAD',
-  fullName: 'LAAD – Live Arc Architecture & Design Consultancy',
+  name: 'Apex Aora',
+  fullName: 'Apex Aora – Architecture & Interior Design',
   descriptor: 'Architecture | Interior | Consultancy',
   tagline: 'Where Vision Meets Design',
   heroLines: ['Imagine it.', "We'll design it."],
-  vision: 'Whatever you imagine, LAAD helps you bring it to life.',
+  vision: 'Whatever you imagine, Apex Aora helps you bring it to life.',
   taglines: [
     'From Imagination to Reality',
     'Where Vision Meets Design',
@@ -16,18 +16,12 @@ export const siteConfig = {
   promises: ['Creative Vision', 'Premium Quality', 'Trusted Expertise'],
   region: 'Dubai · UAE · GCC',
 
-  // Primary number (phone + WhatsApp).
-  phone: { display: '+971 55 568 5634', tel: '+971555685634' },
-  // TODO: confirm with LAAD whether this second number should stay on the site.
-  phoneAlt: { display: '+971 52 270 3144', tel: '+971522703144' },
-  whatsapp: '971555685634',
-  email: 'nijas@live-arch.com',
-  address: ['Dry Docks Warehouse 139B', 'Al Jaddaf, Dubai, UAE'],
-  mapUrl: 'https://maps.google.com/?q=Dry+Docks+Warehouse+Al+Jaddaf+Dubai',
-  social: {
-    instagram: { handle: '@laad_dubai', url: 'https://instagram.com/laad_dubai' },
-  },
-  groupSite: 'https://live-arch.com',
+  // TODO: Apex Aora's own contact details. Anything left null is hidden on the site.
+  phone: null, // { display: '+971 5X XXX XXXX', tel: '+9715XXXXXXXX' }
+  whatsapp: null, // digits only: '9715XXXXXXXX'. Until it is set, forms open WhatsApp with no recipient.
+  email: null,
+  instagram: null, // { handle: '@…', url: 'https://instagram.com/…' }
+  address: ['Dubai, UAE'],
 }
 
 /** Hrefs carry the path so they also work from the studio / AI / booking pages. */
@@ -41,4 +35,4 @@ export const NAV_LINKS = [
 ]
 
 export const waLink = (text = '') =>
-  `https://wa.me/${siteConfig.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+  `https://wa.me/${siteConfig.whatsapp ?? ''}${text ? `?text=${encodeURIComponent(text)}` : ''}`

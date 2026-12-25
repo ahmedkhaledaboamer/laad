@@ -9,7 +9,7 @@
 
 @layer base {
   html {
-    background: #0b0b0b;
+    background: #0a0a14;
     font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -20,15 +20,15 @@
     overflow-x: hidden;
   }
   ::selection {
-    background: #b08d57;
-    color: #0b0b0b;
+    background: #a970ee;
+    color: #0a0a14;
   }
   img {
     user-select: none;
     -webkit-user-drag: none;
   }
   :focus-visible {
-    outline: 1px solid #b08d57;
+    outline: 1px solid #a970ee;
     outline-offset: 3px;
   }
 }
@@ -47,6 +47,13 @@
   .h-display {
     @apply font-serif font-normal leading-[1.02] tracking-[-0.015em];
     font-size: clamp(2.6rem, 5.6vw, 5rem);
+  }
+  /* The logo gradient, as text. */
+  .text-brand {
+    background: linear-gradient(95deg, #cf8df5 0%, #8f9bff 55%, #5fcaff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .text-outline {
     color: transparent;
@@ -77,31 +84,31 @@ html.lenis body {
   }
 }
 
-/* ---------- Scrollbar: thin, dark track, gold thumb ---------- */
+/* ---------- Scrollbar: thin, dark track, brand gradient thumb ---------- */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #b08d57 #0b0b0b;
+  scrollbar-color: #a970ee #0a0a14;
 }
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0b0b;
+  background: #0a0a14;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #cfb07c, #7f6133);
-  border: 2px solid #0b0b0b;
+  background: linear-gradient(180deg, #b45fe0, #2f7fe6);
+  border: 2px solid #0a0a14;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #cfb07c;
+  background: #cda6ff;
 }
 ::-webkit-scrollbar-button {
   display: none;
   height: 0;
 }
 ::-webkit-scrollbar-corner {
-  background: #0b0b0b;
+  background: #0a0a14;
 }
 

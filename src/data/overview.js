@@ -7,7 +7,7 @@ import { ffe } from './experience'
  */
 export const scenes = [
   { label: 'Upload', caption: 'Drop in a sketch, a plan or a photo.' },
-  { label: 'Generate', caption: 'LAAD AI proposes design options in minutes.' },
+  { label: 'Generate', caption: 'Apex Aora AI proposes design options in minutes.' },
   { label: 'Choose', caption: 'Pick the direction you like.' },
   { label: 'Edit', caption: 'Mark any area and change it.' },
   { label: 'Relight', caption: 'See it in daylight or at dusk.' },
@@ -22,7 +22,7 @@ export const sketch = IMG.handSketch
 export const options = [
   { src: IMG.livingOak, x: 24, y: 8 },
   { src: IMG.majlis, x: 52, y: 8 },
-  { src: IMG.villaTerrace, x: 24, y: 40 },
+  { src: IMG.livingWarm, x: 24, y: 40 },
   { src: IMG.interior, x: 52, y: 40 },
 ]
 
@@ -30,19 +30,19 @@ export const options = [
 export const chosen = { x: 24, y: 8, w: 52 }
 export const shared = { x: 30, y: 8, w: 40 }
 
-/** The edit: the hearth wall above the mantel, re-finished in limed oak. */
+/** The edit: the timber wall, re-finished in limed oak. */
 export const edit = {
-  label: 'Hearth wall in limed oak',
-  clip: 'inset(0 38.3% 80.6% 36.1%)',
-  filter: 'sepia(0.6) saturate(0.75) brightness(2.2) contrast(0.82)',
-  box: { left: 42.8, top: 8.6, width: 13.3, height: 10.2 },
+  label: 'Timber wall in limed oak',
+  clip: 'polygon(76.8% 15.4%, 92.5% 0%, 100% 0%, 100% 19.5%, 92% 23%, 90.2% 62%, 83.2% 59.5%, 82.6% 50.2%, 79.4% 47.4%, 76.8% 48.6%)',
+  filter: 'saturate(0.38) brightness(1.4) contrast(0.82)',
+  box: { left: 63.9, top: 8.4, width: 11.9, height: 35 },
 }
 
 /** The film strip shown while the room is animated. */
 export const strip = [sketch, IMG.livingOak, IMG.majlis, IMG.cinemaLounge, IMG.homeSpa, IMG.villaTerrace, IMG.glassVilla]
 
 // FF&E pins come from the living-room schedule, placed on the chosen render.
-const SHORT = { 'WL-01': 'Hearth wall', 'SF-01': 'Lounge sofa', 'TB-01': 'Coffee tables', 'CH-01': 'Lounge chairs' }
+const SHORT = { 'WL-01': 'Timber wall', 'SF-01': 'Modular sofa', 'TB-01': 'Coffee table', 'JN-01': 'Floating bench' }
 export const pieces = ffe.items
   .filter((it) => SHORT[it.code])
   .map((it) => ({

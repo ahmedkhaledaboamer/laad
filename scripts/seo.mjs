@@ -24,8 +24,8 @@ function replaceAll(html, from, to) {
 
 function pageHtml(path, page) {
   const url = SITE_URL + path
-  // The template is written for https://www.laad.ae; switch to the configured domain first.
-  let html = template.split('https://www.laad.ae').join(SITE_URL)
+  // The template is written for https://example.com; switch to the configured domain first.
+  let html = template.split('https://example.com').join(SITE_URL)
   html = replaceAll(html, `<title>${home.title}</title>`, `<title>${page.title}</title>`)
   html = replaceAll(html, `content="${home.title}"`, `content="${page.title}"`)
   html = replaceAll(html, `content="${home.description}"`, `content="${page.description}"`)
@@ -70,4 +70,5 @@ ${Object.entries(PAGES)
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
+if (SITE_URL.includes('example.com')) console.warn('SEO: SITE_URL in src/data/seo.js is still the placeholder. Set the real domain before going live.')
 console.log(`SEO: ${Object.keys(PAGES).length} pages, sitemap.xml and robots.txt written for ${SITE_URL}`)

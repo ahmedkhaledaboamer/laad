@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }],
+  "functions": { "api/concept.js": { "maxDuration": 60 } },
+  "rewrites": [{ "source": "/((?!api/|.*\\.).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/assets/(.*)",

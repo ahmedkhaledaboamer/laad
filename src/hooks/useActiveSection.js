@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /** Fired by the lazily rendered part of the home page once its sections are in the DOM. */
-export const SECTIONS_EVENT = 'laad:sections'
+export const SECTIONS_EVENT = 'apex-aora:sections'
 
 /** Which section id is in the middle of the viewport right now. */
 export function useActiveSection(ids) {

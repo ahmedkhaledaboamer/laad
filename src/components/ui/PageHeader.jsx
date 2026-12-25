@@ -19,7 +19,7 @@ export default function PageHeader({ label, title, accent, text, children }) {
       </motion.p>
       <h1 className="mt-8 max-w-5xl font-serif text-[clamp(3rem,7.5vw,7rem)] font-light leading-[0.95] tracking-[-0.025em]">
         <SplitText text={title} play={ready} delay={0.35} className="block" />
-        {accent && <SplitText text={accent} play={ready} delay={0.55} className="block" wordClassName="italic text-white/55" />}
+        {accent && <SplitText text={accent} play={ready} delay={0.55} className="block" wordClassName="italic text-brand" />}
       </h1>
       {text && (
         <motion.p

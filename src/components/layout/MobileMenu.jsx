@@ -56,8 +56,8 @@ export default function MobileMenu({ open, onClose }) {
             className="mt-10 flex flex-col gap-6"
           >
             <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/60">
-              <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              {siteConfig.phone && <a href={`tel:${siteConfig.phone.tel}`}>{siteConfig.phone.display}</a>}
+              {siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
             </div>
             <Button href="/consult" onClick={onClose} className="w-full" magnetic={false}>
               Book a Designer

@@ -30,7 +30,7 @@ export default function Footer() {
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <p className="max-w-4xl font-serif text-[clamp(2.6rem,6vw,5.5rem)] font-light leading-[0.98] tracking-[-0.02em]">
               <SplitText text="Let's design spaces" />{' '}
-              <SplitText text="you'll live in." wordClassName="italic text-accent-light" delay={0.2} />
+              <SplitText text="you'll live in." wordClassName="italic text-brand" delay={0.2} />
             </p>
             <Magnetic strength={0.5}>
               <button
@@ -66,32 +66,32 @@ export default function Footer() {
             <div className="lg:col-span-3">
               <p className="label text-[10px] text-accent">Studio</p>
               <address className="mt-5 text-[14px] not-italic leading-relaxed text-white/70">
-                {siteConfig.address[0]}
-                <br />
-                {siteConfig.address[1]}
-                <br />
-                <a href={`tel:${siteConfig.phone.tel}`} className="mt-3 inline-block hover:text-accent">{siteConfig.phone.display}</a>
-                <br />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-accent">{siteConfig.email}</a>
+                {siteConfig.address.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+                {siteConfig.phone && <a href={`tel:${siteConfig.phone.tel}`} className="mt-3 block hover:text-accent">{siteConfig.phone.display}</a>}
+                {siteConfig.email && <a href={`mailto:${siteConfig.email}`} className="block hover:text-accent">{siteConfig.email}</a>}
               </address>
             </div>
+            {siteConfig.instagram && (
             <div className="lg:col-span-2">
               <p className="label text-[10px] text-accent">Follow</p>
               <a
-                href={siteConfig.social.instagram.url}
+                href={siteConfig.instagram.url}
                 target="_blank"
                 rel="noreferrer"
 
                 className="mt-5 inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-accent"
               >
-                <InstagramIcon className="h-5 w-5" /> {siteConfig.social.instagram.handle}
+                <InstagramIcon className="h-5 w-5" /> {siteConfig.instagram.handle}
               </a>
             </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/45 sm:flex-row sm:justify-between">
             <p>© {year} {siteConfig.fullName}</p>
-            <p>Designed in Dubai · Part of LA Group of Companies</p>
+            <p>Designed in Dubai</p>
           </div>
         </div>
       </footer>

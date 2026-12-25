@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { animate, motion } from 'framer-motion'
-import SketchFrame from '../ui/SketchFrame'
 import { EASE, EASE_EXPO } from '../../lib/animations'
 
 /**
- * Opening sequence: the sketched frame draws itself, the logo rises inside it,
+ * Opening sequence: the logo mark is unveiled from left to right,
  * the counter runs to 100, then the whole panel lifts away like a curtain.
  */
 export default function Preloader({ onDone }) {
@@ -35,21 +34,18 @@ export default function Preloader({ onDone }) {
       onAnimationComplete={() => leaving && onDone()}
     >
       <motion.div
-        className="relative flex h-40 w-40 items-center justify-center sm:h-48 sm:w-48"
+        className="relative w-[min(74vw,440px)]"
         animate={leaving ? { y: -80, opacity: 0 } : undefined}
         transition={{ duration: 0.8, ease: EASE }}
       >
-        <SketchFrame className="absolute inset-0 h-full w-full text-accent" strokeWidth={1.4} draw="mount" />
-        <div className="overflow-hidden">
-          <motion.img
-            src="/images/logo/laad-logo-white.webp"
+        <motion.img
+            src="/images/logo/apex-aora-mark.webp"
             alt=""
-            className="h-24 w-auto sm:h-28"
-            initial={{ y: '110%' }}
-            animate={{ y: '0%' }}
-            transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
+            className="h-auto w-full"
+            initial={{ clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+            transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
           />
-        </div>
       </motion.div>
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-8 sm:px-12 sm:pb-12">
@@ -67,7 +63,7 @@ export default function Preloader({ onDone }) {
         </span>
       </div>
       <motion.span
-        className="absolute bottom-0 left-0 h-[2px] origin-left bg-accent"
+        className="absolute bottom-0 left-0 h-[2px] origin-left bg-brand-bright"
         style={{ width: `${count}%` }}
       />
     </motion.div>

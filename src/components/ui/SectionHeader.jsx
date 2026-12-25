@@ -1,15 +1,13 @@
-import SketchFrame from './SketchFrame'
 import SplitText from './SplitText'
 import Reveal from './Reveal'
 
-/** "01 — About LAAD" label in a sketched square, then a split-reveal title. */
+/** "01 — About Apex Aora" label in a circle, then a split-reveal title. */
 export function SectionLabel({ n, children, tone = 'dark' }) {
   const color = tone === 'dark' ? 'text-accent-deep' : 'text-accent'
   return (
     <Reveal className="flex items-center gap-4">
       {n && (
-        <span className={`relative inline-flex h-10 w-10 items-center justify-center ${color}`}>
-          <SketchFrame className="absolute inset-0 h-full w-full" draw="view" />
+        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-current ${color}`}>
           <span className="font-serif text-base font-medium">{n}</span>
         </span>
       )}

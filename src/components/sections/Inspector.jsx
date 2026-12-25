@@ -30,12 +30,12 @@ function exportSchedule() {
     ...ffe.items.map((i) => [i.code, i.category, i.name, i.material, i.finish, i.qty, i.unit, i.price, i.qty * i.price, i.source]),
     [],
     ['', '', '', '', '', '', '', 'Indicative total', TOTAL, ''],
-    ['Indicative prices for a LAAD concept. Final pricing is confirmed after design development.'],
+    ['Indicative prices for an Apex Aora concept. Final pricing is confirmed after design development.'],
   ]
   const csv = rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n')
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
-  a.download = 'LAAD-FFE-schedule.csv'
+  a.download = 'Apex-Aora-FFE-schedule.csv'
   a.click()
   URL.revokeObjectURL(a.href)
 }
@@ -56,7 +56,7 @@ export default function Inspector() {
           <Reveal delay={0.2} className="lg:col-span-4">
             <p className="text-[16px] leading-relaxed text-mute">
               Furniture, fixtures and equipment, specified for every room. Choose a piece to see what it is, what it is made
-              of, and the alternatives LAAD would offer.
+              of, and the alternatives Apex Aora would offer.
             </p>
           </Reveal>
         </div>
@@ -81,7 +81,7 @@ export default function Inspector() {
                     style={{ left: `${p.x}%`, top: `${p.y}%`, zIndex: on ? 3 : 2 }}
                     className="group absolute -translate-x-1/2 -translate-y-1/2"
                   >
-                    <span className={`relative flex items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-500 ease-lux ${on ? 'h-10 w-10 border-accent-light bg-accent text-ink shadow-[0_0_0_6px_rgba(176,141,87,0.3)]' : 'h-8 w-8 border-white/80 bg-ink/70 text-white group-hover:bg-ink'}`}>
+                    <span className={`relative flex items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-500 ease-lux ${on ? 'h-10 w-10 border-accent-light bg-accent text-ink shadow-[0_0_0_6px_rgba(169,112,238,0.35)]' : 'h-8 w-8 border-white/80 bg-ink/70 text-white group-hover:bg-ink'}`}>
                       {i + 1}
                     </span>
                     <AnimatePresence>
@@ -102,7 +102,7 @@ export default function Inspector() {
               })}
 
               <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-ink/75 px-4 py-2 text-[12px] text-white">
-                {ffe.items.length} pieces identified in a concept render
+                {ffe.items.length} pieces identified in one room
               </span>
             </div>
 
@@ -132,7 +132,7 @@ export default function Inspector() {
 
           {/* Specification card */}
           <Reveal delay={0.1} className="min-w-0 lg:col-span-5">
-            <div className="flex h-full flex-col rounded-[24px] bg-gradient-to-br from-[#efe3cc] via-bone to-paper p-5 sm:p-6">
+            <div className="flex h-full flex-col rounded-[24px] bg-gradient-to-br from-[#dcd0f3] via-bone to-paper p-5 sm:p-6">
               <AnimatePresence mode="wait">
                 <motion.div key={item.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: EASE }} className="flex flex-1 flex-col">
                   <div className="flex gap-5">

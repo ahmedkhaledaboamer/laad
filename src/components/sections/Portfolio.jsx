@@ -46,8 +46,11 @@ function IntroCard({ tab }) {
       <p className="font-serif text-3xl font-light leading-snug text-white/90 lg:text-4xl">
         Explore design directions, pick the one that feels like you — then make it yours.
       </p>
-      <span className="label flex items-center gap-3 text-[10px] text-white/50">
-        Scroll to explore <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+      <span>
+        <span className="label flex items-center gap-3 text-[10px] text-white/50">
+          Scroll to explore <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+        </span>
+        <span className="mt-4 block text-[12px] leading-relaxed text-white/45">Images illustrate a direction, not completed projects.</span>
       </span>
     </div>
   )
@@ -137,7 +140,7 @@ function Lightbox({ list, index, onClose, onStep }) {
             <div className="mt-10 grid gap-2">
               {[
                 [conceptLinks(p).studio, Wand2, 'Design this in the Studio'],
-                [conceptLinks(p).ai, Sparkles, 'Explore it with LAAD AI'],
+                [conceptLinks(p).ai, Sparkles, 'Explore it with Apex Aora AI'],
                 [conceptLinks(p).consult, MessageSquareText, 'Discuss it with a designer'],
               ].map(([href, Icon, label]) => (
                 <a key={label} href={href} onClick={onClose} className="group flex items-center justify-between border-b border-white/15 py-4 text-[15px] transition-colors hover:text-white">
@@ -272,7 +275,8 @@ export default function Portfolio() {
       ) : (
         <div className="py-28 sm:py-36">
           {header}
-          <div className="container-site mt-14 grid gap-5 sm:grid-cols-2">
+          <p className="container-site mt-8 text-[12px] text-white/45">Images illustrate a direction, not completed projects.</p>
+          <div className="container-site mt-6 grid gap-5 sm:grid-cols-2">
             {projects.map((p, i) => (
               <motion.div
                 key={tab + p.title}

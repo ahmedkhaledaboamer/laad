@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { testimonials } from '../../data/testimonials'
 import { SectionLabel } from '../ui/SectionHeader'
 import TestimonialCard from '../ui/TestimonialCard'
-import SketchFrame from '../ui/SketchFrame'
+import InfinityLine from '../ui/InfinityLine'
 import Magnetic from '../ui/Magnetic'
 import { useInView } from '../../hooks/useInView'
 
@@ -23,6 +23,8 @@ export default function Testimonials() {
     const t = setTimeout(() => go(1), DURATION)
     return () => clearTimeout(t)
   }, [i, paused, inView])
+
+  if (!testimonials.length) return null
 
   return (
     <section ref={ref} aria-label="Client testimonials" className="relative overflow-hidden bg-paper py-28 sm:py-36 lg:py-44">
@@ -57,7 +59,7 @@ export default function Testimonials() {
         </div>
 
         <div className="relative lg:col-span-9 lg:pl-12" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-          <SketchFrame className="pointer-events-none absolute -left-2 -top-8 h-24 w-24 text-ink/25 sm:h-32 sm:w-32" draw="view" />
+          <InfinityLine className="pointer-events-none absolute -left-2 -top-8 w-40 opacity-50" strokeWidth={1.2} draw="view" />
           {/* Swipe left / right to change testimonial (plain pointer events, no drag engine) */}
           <div
             className="relative min-h-[320px] cursor-grab touch-pan-y select-none pt-10 active:cursor-grabbing sm:min-h-[360px] sm:pl-12"

@@ -61,7 +61,7 @@ export default function Vision() {
         >
           <span className="label text-accent-light">One team · One contract · One project manager</span>
           <p className="mt-6 font-serif text-[clamp(1.8rem,3.6vw,3.2rem)] font-light leading-[1.1]">
-            Every LAAD project is taken from the first sketch to the final handover by the same people.
+            Every Apex Aora project is taken from the first sketch to the final handover by the same people.
           </p>
         </motion.div>
       </div>
