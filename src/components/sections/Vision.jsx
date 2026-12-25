@@ -37,7 +37,7 @@ export default function Vision() {
         <motion.div style={{ clipPath: clip }} className="absolute inset-0 will-change-[clip-path]">
           <motion.img loading="lazy" decoding="async"
             src={IMG.vision}
-            alt="A modern white villa with a pool and timber soffits, from concept to built reality"
+            alt="A modern white villa with a long pool, from concept to built reality"
             style={{ scale: imgScale, filter }}
             className="h-full w-full object-cover"
           />

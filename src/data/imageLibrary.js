@@ -1,7 +1,7 @@
 /** What each photo shows, so the AI can pick the ones closest to a brief. Keys are from images.js. */
 export const IMAGE_LIBRARY = {
   about: 'Modern villa facade at dusk, dark cladding, timber slats, warm entrance light',
-  vision: 'White modern villa with a long pool, terrace and timber soffits, daytime',
+  vision: 'Long white modern villa with glazed walls and a wide pool, daytime',
   villa: 'Dark contemporary house in a garden at dusk, glowing glazed living room',
   waterfront: 'White cubic villa with a turquoise pool, blue sky',
   glassVilla: 'Low villa at night, lit pool, fire bowls, open terrace',
@@ -20,7 +20,7 @@ export const IMAGE_LIBRARY = {
   acousticCinema: 'Small screening room with fabric acoustic walls and a projector screen',
   cinemaLounge: 'Dark cosy media lounge with a large screen',
   cinemaSeating: 'Row of red cinema seats, close up',
-  auditorium: 'Large auditorium with timber walls and curved rows of seats',
+  auditorium: 'Modern auditorium with curved timber rows of seats facing a stage',
   auditoriumRender: 'Concert hall seen from the stage, balconies and timber',
   sketch: 'Pencil on an architectural drawing',
 }

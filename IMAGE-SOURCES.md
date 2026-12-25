@@ -8,7 +8,7 @@ They illustrate design directions; they are not Apex Aora projects.
 | about/majlis-interior.webp | photo-1758448511322-8bfc73daf606 |
 | about/private-interior.webp | photo-1758448755952-42b404bc6f39 |
 | about/villa-facade.webp | photo-1600585154526-990dced4db0d |
-| about/vision-villa.webp | photo-1613490493576-7fde63acd811 |
+| about/vision-villa.webp | photo-1670589953882-b94c9cb380f5 |
 | concepts/acoustic-cinema.webp | photo-1743685889437-210ad44b6c5f |
 | concepts/auditorium-render.webp | photo-1791334575454-c79e914a6b6c |
 | concepts/cinema-lounge.webp | photo-1721733258410-35e699661ad6 |
@@ -26,7 +26,7 @@ They illustrate design directions; they are not Apex Aora projects.
 | portfolio/commercial-tower.webp | photo-1578915619459-f58bf16d1ed1 |
 | portfolio/contemporary-villa.webp | photo-1600585154340-be6161a56a0c |
 | portfolio/home-theater.webp | photo-1710131459450-7c384b8be18f |
-| portfolio/luxury-auditorium.webp | photo-1596522354195-e84ae3c98731 |
+| portfolio/luxury-auditorium.webp | photo-1771911654088-36080143c3bd |
 | portfolio/waterfront-residence.webp | photo-1600596542815-ffad4c1539a9 |
 
 `sketch/*.webp` and `concepts/auditorium-sketch.webp` are drawings generated from the photos above.
